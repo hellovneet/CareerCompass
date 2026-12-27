@@ -3,80 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f9fd">
-<title>Career Compass — Start with Yourself</title>
+<meta name="theme-color" content="#f5f8fd">
+<title>Career Compass | Start with Yourself</title>
 <style>
-:root{--blue:#3976d8;--ink:#182943;--muted:#7b8799}
+:root{--blue:#3976d8;--deep:#1d3558;--ink:#172943;--muted:#78869a}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;width:100%}
-body{min-height:100svh;display:grid;place-items:center;padding:22px;overflow:hidden;background:linear-gradient(145deg,#f5f8fd,#fff 52%,#edf3fb);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
-main{width:min(100%,440px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 25px 30px}
-.brand{font-size:13px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:#73839b;margin-bottom:20px}
-.scene{width:min(100%,330px);height:190px;position:relative;display:flex;align-items:center;justify-content:center}
-.ground{position:absolute;left:8%;right:8%;bottom:19px;height:1px;background:#dce5f1}
-.character{position:absolute;left:36px;bottom:20px;width:118px;height:145px;animation:push 1.8s ease-in-out infinite}
-.character svg{width:100%;height:100%;overflow:visible}
-.compass{position:absolute;right:34px;bottom:38px;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#e9f1ff);border:2px solid #b9cfee;box-shadow:0 10px 24px rgba(48,91,157,.13);animation:roll 1.8s ease-in-out infinite}
-.compass svg{width:52px;height:52px}
-.motion{position:absolute;right:12px;bottom:71px;color:#8aaddf;font-size:20px;font-weight:700;animation:trail 1.8s ease-in-out infinite}
-h1{font-size:clamp(29px,7vw,37px);letter-spacing:-1.4px;margin:13px 0 8px;font-weight:800;color:#1a2b46}
+html,body{margin:0;width:100%;min-height:100%}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 44%,#fff 0%,#f9fbfe 43%,#edf3fb 100%);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.ambient:before,.ambient:after{content:"";position:absolute;border:1px solid rgba(92,139,207,.12);border-radius:50%}
+.ambient:before{width:410px;height:410px;top:-300px;right:-130px}
+.ambient:after{width:330px;height:330px;bottom:-255px;left:-110px}
+main{position:relative;width:min(100%,470px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 24px 27px}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:1.1px;color:#50627d}
+.brand-mark{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#e9f1fd;color:var(--blue);font-size:15px}
+.scene{position:relative;width:min(100%,360px);height:214px;margin:12px 0 8px}
+.scene:after{content:"";position:absolute;left:8%;right:8%;bottom:25px;height:18px;border-radius:50%;background:rgba(57,91,139,.07);filter:blur(8px)}
+.art{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.person{transform-origin:112px 142px;animation:lean 1.7s ease-in-out infinite}
+.arm{transform-origin:123px 91px;animation:reach 1.7s ease-in-out infinite}
+.ball{transform-origin:260px 143px;animation:roll 1.7s ease-in-out infinite}
+.spark{animation:twinkle 1.7s ease-in-out infinite}
+h1{margin:8px 0 8px;font-size:clamp(32px,7vw,39px);line-height:1.08;letter-spacing:-1.65px;font-weight:820;color:var(--ink)}
 h1 span{color:var(--blue)}
-.sub{font-size:13px;color:var(--muted);margin:0}
-.loader{width:170px;margin-top:27px}
-.track{height:4px;border-radius:10px;background:#e5ecf6;overflow:hidden}
-.track span{display:block;width:38%;height:100%;border-radius:10px;background:var(--blue);animation:load 1.25s ease-in-out infinite}
-@keyframes push{0%,100%{transform:translate(0,0) rotate(0)}45%,60%{transform:translate(5px,2px) rotate(2deg)}}
+.tagline{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.progress-wrap{width:190px;margin-top:28px}
+.progress{height:4px;border-radius:20px;background:#e4ebf5;overflow:hidden}
+.progress i{display:block;width:35%;height:100%;border-radius:20px;background:linear-gradient(90deg,#8bb2ed,#3976d8);animation:progress 1.35s cubic-bezier(.45,0,.55,1) infinite}
+.status{margin-top:12px;color:#91a0b4;font-size:9px;font-weight:800;letter-spacing:1.65px}
+.status:before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 1px 0;border-radius:50%;background:#6c9be3;box-shadow:0 0 0 3px #e7f0fd}
+@keyframes lean{0%,100%{transform:rotate(0)}45%,65%{transform:rotate(-2deg)}}
+@keyframes reach{0%,100%{transform:rotate(0)}45%,65%{transform:rotate(-5deg)}}
 @keyframes roll{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(13px) rotate(24deg)}}
-@keyframes trail{0%,100%{opacity:.15;transform:translateX(-5px)}50%{opacity:1;transform:translateX(5px)}}
-@keyframes load{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
-@media(max-width:380px){.scene{transform:scale(.92);transform-origin:center bottom;margin-bottom:-10px}.character{left:25px}.compass{right:23px}}
-@media(prefers-reduced-motion:reduce){.character,.compass,.motion,.track span{animation:none}.track span{width:100%}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes progress{0%{transform:translateX(-115%)}100%{transform:translateX(310%)}}
+@media(max-width:390px){main{padding:22px 12px}.scene{height:190px}.brand{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.person,.arm,.ball,.spark,.progress i{animation:none}.progress i{width:100%}}
 </style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"></div>
 <main role="status" aria-live="polite" aria-label="Opening Career Compass">
-<div class="brand">Career Compass</div>
+<div class="brand"><span class="brand-mark">✦</span> CAREER COMPASS</div>
 <div class="scene" aria-hidden="true">
-<div class="ground"></div>
-<div class="character">
-<svg viewBox="0 0 120 150" fill="none">
-<!-- friendly student character -->
-<path d="M42 45c-10 3-17 12-18 25l-4 31 13 2 8-29" fill="#3976D8"/>
-<path d="M42 45c-10 3-17 12-18 25l-4 31 13 2 8-29" stroke="#245BAF" stroke-width="2" stroke-linejoin="round"/>
-<path d="M43 79 36 119h17l8-34" fill="#2D5EAA"/>
-<path d="M57 83 63 119h16L71 78" fill="#4C83D2"/>
-<path d="M34 117h20l-1 8H31c-4 0-5-5-1-7l4-1ZM63 117h16l8 7c2 3 0 5-3 5H66l-3-12Z" fill="#263B5B"/>
-<path d="M39 44c-3 10 1 24 12 29 12 2 21-8 21-20 0-12-7-20-18-20-8 0-13 4-15 11Z" fill="#F1B98F" stroke="#D99A70" stroke-width="1.5"/>
-<path d="M37 46c-3-12 5-23 17-23 12 0 20 8 19 20-4-3-7-8-8-12-7 7-16 9-28 8Z" fill="#263B5B"/>
-<path d="M46 51h1M62 51h1" stroke="#263B5B" stroke-width="3" stroke-linecap="round"/>
-<path d="M49 60c4 4 9 4 13 0" stroke="#B86D58" stroke-width="2" stroke-linecap="round"/>
-<path d="M40 75c8 7 20 8 29 0l12 28-39 4-10-20 8-12Z" fill="#6E9FE5" stroke="#3976D8" stroke-width="2"/>
-<path d="M40 79 25 91l-8-3" stroke="#F1B98F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M70 79 83 88l11-8" stroke="#F1B98F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M90 80l5-1" stroke="#D99A70" stroke-width="2" stroke-linecap="round"/>
-<path d="M46 108 44 119M70 107l3 12" stroke="#263B5B" stroke-width="2" stroke-linecap="round"/>
+<svg class="art" viewBox="0 0 360 214" fill="none">
+<ellipse cx="180" cy="180" rx="145" ry="9" fill="#E9EFF8"/>
+<!-- small direction marks -->
+<path class="spark" d="M300 46v12M294 52h12" stroke="#80A6DC" stroke-width="2" stroke-linecap="round"/>
+<path class="spark" d="M65 80v8M61 84h8" stroke="#A9C3E7" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="320" cy="110" r="2.5" fill="#A9C3E7"/>
+<!-- compass rolling forward -->
+<g class="ball">
+<circle cx="260" cy="143" r="38" fill="#fff" stroke="#C8D9F0" stroke-width="2"/>
+<circle cx="260" cy="143" r="31" stroke="#DCE7F5" stroke-width="1.4"/>
+<path d="M260 111v7M260 168v7M228 143h7M285 143h7" stroke="#88A8D5" stroke-width="2" stroke-linecap="round"/>
+<path d="m274 126-8 21-20 13 8-21 20-13Z" fill="#3976D8" stroke="#245BAF" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="m254 139 12 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<circle cx="260" cy="143" r="3" fill="#fff"/>
+</g>
+<!-- friendly student -->
+<g class="person">
+<path d="M92 145c-3 13-5 23-5 31h18l7-29M121 147l6 29h17l-7-38" fill="#294A78"/>
+<path d="M84 174h23c3 0 4 4 1 6H82c-4 0-4-4 2-6ZM127 174h17l8 5c3 2 1 5-2 5h-20l-3-10Z" fill="#1E3557"/>
+<path d="M91 91c-8 9-11 24-8 42l7 17c12 8 30 7 41-2l-1-40c-1-15-11-23-23-23-7 0-12 2-16 6Z" fill="#5F91D8" stroke="#3976B9" stroke-width="1.5"/>
+<path d="M94 105c-7 1-12-2-15-7" stroke="#F0B991" stroke-width="9" stroke-linecap="round"/>
+<path d="M126 103c7-4 13-2 18 4" stroke="#F0B991" stroke-width="9" stroke-linecap="round"/>
+<path d="M91 47c0-16 10-27 25-27 15 0 25 11 24 27l-3 18c-2 13-12 21-23 21-12 0-21-9-23-22l0-17Z" fill="#F2C09A" stroke="#DDA17B" stroke-width="1.4"/>
+<path d="M90 52c-6-17 4-36 24-37 18-1 30 11 28 30-7-2-13-8-16-16-8 8-19 13-34 12l-2 11Z" fill="#233C60"/>
+<path d="M99 57h1M122 57h1" stroke="#263B5B" stroke-width="3" stroke-linecap="round"/>
+<path d="M104 70c4 4 10 4 14 0" stroke="#B87561" stroke-width="2" stroke-linecap="round"/>
+<path d="M99 91c8 6 18 7 28 0" stroke="#F2C09A" stroke-width="3" stroke-linecap="round"/>
+</g>
+<!-- pushing hand / arm in front -->
+<g class="arm">
+<path d="M120 105c13-7 24-3 31 7l23 17" stroke="#5F91D8" stroke-width="13" stroke-linecap="round"/>
+<path d="M120 105c13-7 24-3 31 7l23 17" stroke="#3976B9" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M171 124c5-3 11 0 13 5 1 5-2 9-7 9-5 0-8-4-8-8" fill="#F2C09A" stroke="#DDA17B" stroke-width="1.2"/>
+</g>
 </svg>
-</div>
-<div class="compass">
-<svg viewBox="0 0 60 60" fill="none">
-<circle cx="30" cy="30" r="25" stroke="#8EACD5" stroke-width="1.8"/>
-<circle cx="30" cy="30" r="20" stroke="#D0DFF2" stroke-width="1.2"/>
-<path d="M30 8v5M30 47v5M8 30h5M47 30h5" stroke="#6F91C4" stroke-width="2" stroke-linecap="round"/>
-<path d="m39 17-6 16-15 10 6-16 15-10Z" fill="#3976D8" stroke="#245BAF" stroke-width="1.4" stroke-linejoin="round"/>
-<path d="m24 27 9 6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
-<circle cx="30" cy="30" r="2.8" fill="#fff"/>
-</svg>
-</div>
-<div class="motion">›</div>
 </div>
 <h1>Start with <span>Yourself.</span></h1>
-<p class="sub">Your next direction begins with knowing you.</p>
-<div class="loader" aria-hidden="true"><div class="track"><span></span></div></div>
+<p class="tagline">Discover what moves you forward.</p>
+<div class="progress-wrap" aria-hidden="true"><div class="progress"><i></i></div></div>
+<div class="status">GETTING YOUR JOURNEY READY</div>
 </main>
 <script>
 (function(){
   var destination='/home.html'+window.location.search+window.location.hash;
-  window.setTimeout(function(){window.location.replace(destination);},2100);
+  window.setTimeout(function(){window.location.replace(destination);},2400);
 })();
 </script>
 </body>
