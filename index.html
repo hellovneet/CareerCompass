@@ -218,8 +218,9 @@ ${top.map((c,n)=>`<div class="result ${n===0?'best':''}">
 <li>Don't choose only because friends, relatives or social media recommend it.</li>
 </ul></div></div>
 <div class="note section"><b>Still confused?</b> That's not a failure. If two directions feel equally good, test both before choosing. A good career decision is allowed to take time.</div>
-<div class="actions"><button class="btn dark" onclick="A={};idx=-1;render()">↺ Take again</button><button class="btn secondary" onclick="CareerCompassCollegeFinder(top[0][0])">🏫 Find colleges for me</button><button class="btn secondary" onclick="window.print()">🖨 Save / Print</button></div>
+<div class="actions"><button class="btn dark" onclick="A={};idx=-1;render()">↺ Take again</button><button class="btn secondary" id="main-college-finder">🏫 Find colleges for me</button><button class="btn secondary" onclick="window.print()">🖨 Save / Print</button></div>
 </div>`;
+app().querySelector("#main-college-finder").addEventListener("click",()=>window.CareerCompassCollegeFinder(top[0][0]));
 }
 render();
 </script>
