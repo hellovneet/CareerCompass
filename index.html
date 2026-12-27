@@ -84,6 +84,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
 </style>
 </head>
 <body>
+<div class="cc-loader" id="cc-loader" role="status" aria-live="polite" aria-label="Loading Career Compass">
+  <div class="cc-loader-mark" aria-hidden="true">🧭</div>
+  <div class="cc-loader-name">Career<span>Compass</span></div>
+  <p>Finding your direction starts here.</p>
+  <div class="cc-loader-track"><span></span></div>
+  <small>PREPARING YOUR SPACE</small>
+</div>
+
 <a class="skip-link" href="#app">Skip to assessment</a>
 <header>
 <div class="brand">Career<span>Compass</span> 🧭</div>
@@ -651,5 +659,32 @@ header{background:rgba(255,255,255,.84);box-shadow:0 4px 18px rgba(31,58,101,.04
 @media (prefers-reduced-motion:reduce) {
   .btn,.site-nav>a,.opt,.feature,.card { transition: none !important; }
 }
-</style></body>
+
+<style>
+/* Career Compass welcome loader */
+.cc-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#f1f5fb,#fbfcff 58%,#eaf1fb);color:#162033;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+.cc-loader.cc-loader-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.cc-loader-mark{width:76px;height:76px;display:grid;place-items:center;border-radius:23px;background:#fff;border:1px solid #dce6f5;box-shadow:0 14px 36px rgba(31,58,101,.1);font-size:37px;animation:cc-loader-float 1.7s ease-in-out infinite}
+.cc-loader-name{font-family:Manrope,sans-serif;font-size:27px;font-weight:800;letter-spacing:-1px;margin-top:20px;color:#14213a}
+.cc-loader-name span{color:#3976d8}
+.cc-loader p{margin:8px 0 22px;color:#69778d;font-size:14px}
+.cc-loader-track{width:174px;height:4px;border-radius:99px;background:#dfe7f3;overflow:hidden}
+.cc-loader-track span{display:block;width:42%;height:100%;border-radius:99px;background:#3976d8;animation:cc-loader-progress 1.15s ease-in-out infinite}
+.cc-loader small{margin-top:13px;font-size:9px;font-weight:800;letter-spacing:1.8px;color:#8794a8}
+@keyframes cc-loader-progress{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes cc-loader-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.cc-loader-mark,.cc-loader-track span{animation:none}.cc-loader-track span{width:100%}}
+</style>
+
+<script>
+(function(){
+  var loader=document.getElementById('cc-loader');
+  if(!loader)return;
+  var hide=function(){setTimeout(function(){loader.classList.add('cc-loader-hidden');setTimeout(function(){loader.remove();},500);},450);};
+  if(document.readyState==='complete')hide();
+  else window.addEventListener('load',hide,{once:true});
+  setTimeout(hide,3500);
+})();
+</script>
+</body>
 </html>
