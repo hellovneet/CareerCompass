@@ -87,7 +87,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
 <a class="skip-link" href="#app">Skip to assessment</a>
 <header>
 <div class="brand">Career<span>Compass</span> 🧭</div>
-<nav class="site-nav" aria-label="Main navigation"><a href="#app">Career assessment</a><a href="#biology-explorer">Biology explorer</a><a href="#roadmap">My roadmap</a><a href="#student-hub">Student hub</a><span class="navtrust"><span>Transparent matching</span><span>🔒 <b>Privacy-first</b></span></span></nav>
+<nav class="site-nav" aria-label="Main navigation"><a href="#page-assessment" data-cc-page="assessment">Career assessment</a><a href="#page-biology" data-cc-page="biology">Biology explorer</a><a href="#page-roadmap" data-cc-page="roadmap">My roadmap</a><a href="#page-hub" data-cc-page="hub">Student hub</a><span class="navtrust"><span>Transparent matching</span><span>🔒 <b>Privacy-first</b></span></span></nav>
 </header>
 
 <section class="hero">
@@ -270,8 +270,8 @@ status("Signed in. Your workspace is isolated to this account.");
 async function leaveWorkspace(){
 currentUser=null;$("cc-private-hub").hidden=true;$("cc-auth-form").hidden=false;$("cc-account-bar").hidden=true;$("cc-auth-title").textContent="Sign in to Career Compass";$("cc-auth-help").textContent="Use Google or your email and password to open your personal workspace.";status("You have signed out.");
 }
-$("cc-login").onclick=async()=>{const email=$("cc-auth-email").value.trim(),password=$("cc-auth-password").value;const {error}=await client.auth.signInWithPassword({email,password});status(error?error.message:"Signing in…");};
-$("cc-signup").onclick=async()=>{const email=$("cc-auth-email").value.trim(),password=$("cc-auth-password").value;if(password.length<8)return status("Use a password with at least 8 characters.");const {data:res,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});status(error?error.message:(res.session?"Account created. Signing in…":"Account created. Check your email to confirm, then sign in."));};
+$("cc-login").onclick=async()=>{const email=$("cc-auth-email").value.trim(),password=$("cc-auth-password").value;if(!email||!password)return status("Enter both email and password.");$("cc-login").disabled=true;status("Checking your account…");try{const {data:res,error}=await client.auth.signInWithPassword({email,password});if(error)status("Login failed: "+error.message);else if(res.session)status("Login successful. Opening your workspace…");else status("No session returned. Check your email confirmation.");}catch(e){status("Login error: "+(e?.message||"Please try again."));}finally{$("cc-login").disabled=false;}};
+$("cc-signup").onclick=async()=>{const email=$("cc-auth-email").value.trim(),password=$("cc-auth-password").value;if(!email)return status("Enter your email address.");if(password.length<8)return status("Use a password with at least 8 characters.");$("cc-signup").disabled=true;status("Creating account…");try{const {data:res,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});status(error?"Signup failed: "+error.message:(res.session?"Account created. Opening workspace…":"Account created. Check inbox and spam to confirm, then sign in."));}catch(e){status("Signup error: "+(e?.message||"Please try again."));}finally{$("cc-signup").disabled=false;}};
 $("cc-google").onclick=async()=>{const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)status(error.message);};
 $("cc-reset").onclick=async()=>{const email=$("cc-auth-email").value.trim();if(!email)return status("Enter your email address first.");const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});status(error?error.message:"If the account exists, a password reset link has been sent.");};
 $("cc-logout").onclick=async()=>{const {error}=await client.auth.signOut();if(error)status(error.message);};
@@ -440,5 +440,25 @@ render();
   };
 })();
 </script>
+<script>
+(function(){
+const pages={assessment:["app"],biology:["biology-explorer"],roadmap:["roadmap"],hub:["student-hub"]};
+function showPage(key){
+if(!pages[key])key="assessment";
+document.body.dataset.ccPage=key;
+const hero=document.querySelector(".hero"),main=document.querySelector("main.wrap");
+if(hero)hero.hidden=key!=="assessment";
+if(main)main.hidden=key!=="assessment";
+Object.values(pages).flat().forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});
+pages[key].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=false;});
+document.querySelectorAll("[data-cc-page]").forEach(a=>a.setAttribute("aria-current",a.dataset.ccPage===key?"page":"false"));
+window.scrollTo(0,0);
+}
+function route(){const h=location.hash.slice(1);showPage(h.startsWith("page-")?h.slice(5):"assessment");}
+document.querySelectorAll("[data-cc-page]").forEach(a=>a.addEventListener("click",()=>showPage(a.dataset.ccPage)));
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+<style>[hidden]{display:none!important}.site-nav a[aria-current="page"]{font-weight:800;text-decoration:underline;text-underline-offset:5px}</style>
 </body>
 </html>
