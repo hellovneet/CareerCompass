@@ -537,5 +537,58 @@ footer{margin-top:45px;padding:28px 20px;background:rgba(237,244,253,.62);border
  @keyframes cc-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 }
 @media(prefers-reduced-motion:reduce){.hero-inner,.card{animation:none}}
+</style><style>
+/* Premium UI refinement — depth, hierarchy, interaction and responsive polish */
+:root{--cc-glass:rgba(255,255,255,.7);--cc-shadow:0 18px 48px rgba(31,58,101,.09)}
+body{background-attachment:fixed}
+body:after{content:"";position:fixed;z-index:-1;pointer-events:none;right:-160px;bottom:-210px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(158,195,255,.24),rgba(255,255,255,0) 68%);filter:blur(12px)}
+header{transition:background .25s ease,box-shadow .25s ease}
+.brand{display:flex;align-items:center;gap:9px}
+.brand:before{content:"✦";display:grid;place-items:center;width:34px;height:34px;border-radius:12px;color:#fff;font-size:17px;background:linear-gradient(145deg,#75a8ff,#2d64c7);box-shadow:0 6px 15px rgba(45,100,199,.24)}
+.site-nav>a[aria-current="page"]{position:relative;color:#1f59bb;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(231,241,255,.82));box-shadow:0 6px 18px rgba(44,83,145,.1),inset 0 1px 0 #fff}
+.site-nav>a[aria-current="page"]:after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:5px;background:linear-gradient(90deg,#4b85ee,#9ac0ff)}
+.hero-inner{max-width:1120px}
+.hero .eyebrow{box-shadow:0 7px 22px rgba(48,82,136,.07),inset 0 1px 0 white}
+.hero h1{max-width:920px}
+.hero h1 span{background:linear-gradient(100deg,#245fc9 5%,#5794f5 55%,#78aaf5 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-actions .primary{position:relative;overflow:hidden}
+.hero-actions .primary:after{content:"";position:absolute;top:-60%;left:-45%;width:32%;height:220%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:left .55s ease}
+.hero-actions .primary:hover:after{left:130%}
+.card{transition:box-shadow .25s ease,border-color .25s ease}
+.card:hover{box-shadow:0 28px 85px rgba(38,65,108,.15),inset 0 1px 0 #fff;border-color:rgba(255,255,255,1)}
+.feature{position:relative;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.feature:before{content:"";position:absolute;top:-55px;right:-55px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(167,200,255,.19),transparent 68%);pointer-events:none}
+.feature:hover{transform:translateY(-3px);box-shadow:0 15px 32px rgba(39,68,113,.09),inset 0 1px 0 #fff;border-color:rgba(255,255,255,1)}
+.feature h3{font-family:Manrope,sans-serif;letter-spacing:-.35px}
+.question{font-family:Manrope,sans-serif;font-weight:800;line-height:1.35}
+.opt{padding:15px 17px!important;box-shadow:0 3px 10px rgba(37,65,109,.025)}
+.opt:focus-visible{outline:3px solid rgba(63,123,224,.28);outline-offset:2px}
+.btn:focus-visible,.site-nav a:focus-visible{outline:3px solid rgba(63,123,224,.32);outline-offset:3px}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+#biology-explorer,#roadmap,#student-hub{position:relative}
+#biology-explorer:before,#roadmap:before,#student-hub:before{content:"";position:absolute;z-index:-1;inset:24px 5px -18px;border-radius:38px;background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(206,225,255,.15));filter:blur(14px)}
+#biology-explorer .eyebrow,#roadmap .eyebrow,#student-hub .eyebrow{letter-spacing:.7px}
+#cc-auth-title{font-family:Manrope,sans-serif;font-size:21px;letter-spacing:-.5px}
+#cc-auth-status{font-size:13px;line-height:1.55}
+#cc-account-bar{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.92)}
+#student-hub .progress{margin-top:12px;box-shadow:inset 0 1px 2px rgba(36,62,102,.08)}
+footer{font-size:12px}
+@media(min-width:1100px){
+ .hero-inner{padding-left:10px}
+ .hero p{font-size:18px}
+ .wrap{max-width:1120px}
+ #biology-explorer,#roadmap,#student-hub{max-width:1120px!important}
+}
+@media(max-width:760px){
+ header{gap:9px}
+ .brand:before{width:30px;height:30px;border-radius:10px}
+ .hero h1{line-height:1.08}
+ .card{border-radius:22px}
+ .feature:hover{transform:none}
+ .site-nav>a[aria-current="page"]:after{left:10px;right:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
 </style></body>
 </html>
