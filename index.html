@@ -17,6 +17,31 @@ header{height:74px;background:#fff;border-bottom:1px solid var(--line);display:f
 .results .summary{background:linear-gradient(135deg,#f3f7ff,#fff);border:1px solid #dce7f8;border-radius:18px;padding:19px;margin:20px 0}.level{display:inline-flex;padding:6px 9px;border-radius:99px;background:var(--greenbg);color:var(--green);font-size:11px;font-weight:800}.result{border:1px solid var(--line);border-radius:17px;padding:18px;margin:11px 0;background:#fff}.result.best{border:1.5px solid #9bb7ea}.rhead{display:flex;justify-content:space-between;gap:10px}.rank{font-size:11px;letter-spacing:.8px;color:#41639b;font-weight:800}.why{color:var(--muted);margin:8px 0 12px;line-height:1.55}.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{font-size:11px;border-radius:99px;padding:5px 9px;background:#f3f5f8;color:#59667a}.section{margin-top:24px}.section h3{font-family:Manrope;font-size:19px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.box{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fbfcfe}.box b{font-size:14px}.box p,.box li{color:var(--muted);font-size:13px;line-height:1.6}.box ul{padding-left:18px;margin-bottom:0}.note{padding:14px;border-radius:14px;border:1px solid #ead9ad;background:var(--goldbg);color:#76520d;font-size:13px;line-height:1.55}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
 footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-align:center;color:#8992a3;font-size:12px}footer b{color:#4c586b}
 @media(max-width:650px){header{padding:0 18px}.navtrust span{display:none}.hero{padding:50px 20px 48px}.hero h1{letter-spacing:-2px}.wrap{margin-top:-18px}.inner{padding:21px}.features,.grid{grid-template-columns:1fr}.question{font-size:21px}.intro h2,.results h2{font-size:27px}}
+
+/* Career Compass polish: navigation, motion, accessibility and responsive refinement */
+.site-nav{display:flex;align-items:center;gap:22px}
+.site-nav>a{font-size:13px;font-weight:700;color:#42516a;text-decoration:none;padding:9px 2px;border-bottom:2px solid transparent}
+.site-nav>a:hover,.site-nav>a:focus-visible{color:var(--blue);border-color:var(--blue)}
+.site-nav .navtrust{margin-left:4px}
+.hero{position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-130px;top:-210px;background:radial-gradient(circle,#dce9ff 0%,#dce9ff00 70%);pointer-events:none}
+.hero-inner{position:relative;z-index:1}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.hero-actions a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.opt:focus-visible,.cc-field:focus-visible,a:focus-visible{outline:3px solid #8bb5ff;outline-offset:3px}
+.opt{min-height:58px}
+.result{transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.result:hover{transform:translateY(-2px);border-color:#b9cbed;box-shadow:0 10px 24px #19345b0d}
+.cc-college{transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.cc-college:hover{transform:translateY(-2px);border-color:#b9cbed;box-shadow:0 8px 20px #19345b0b}
+.skip-link{position:fixed;z-index:100;top:8px;left:8px;padding:10px 14px;border-radius:9px;background:var(--navy);color:#fff;transform:translateY(-150%);text-decoration:none}
+.skip-link:focus{transform:translateY(0)}
+@media(max-width:760px){header{height:auto;min-height:68px;gap:12px;padding:12px 18px;align-items:flex-start}.site-nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.site-nav>a{font-size:11px}.site-nav .navtrust{display:none}}
+@media(max-width:480px){.brand{font-size:18px}.site-nav{gap:8px}.site-nav>a{font-size:10px}.hero-actions{display:grid;grid-template-columns:1fr}.hero-actions .btn{width:100%}.trustrow{gap:7px}.trustpill{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 
 <style>
@@ -59,9 +84,10 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
 </style>
 </head>
 <body>
+<a class="skip-link" href="#app">Skip to assessment</a>
 <header>
 <div class="brand">Career<span>Compass</span> 🧭</div>
-<div class="navtrust"><span>Transparent matching</span><span>🔒 <b>Privacy-first</b></span></div>
+<nav class="site-nav" aria-label="Main navigation"><a href="#app">Career assessment</a><a href="#biology-explorer">Biology explorer</a><span class="navtrust"><span>Transparent matching</span><span>🔒 <b>Privacy-first</b></span></span></nav>
 </header>
 
 <section class="hero">
@@ -75,6 +101,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
 <div class="trustpill">✓ No “guaranteed career” claims</div>
 <div class="trustpill">✓ Verify important facts officially</div>
 </div>
+<div class="hero-actions"><a class="btn primary" href="#app">Start career assessment <span aria-hidden="true">→</span></a><a class="btn secondary" href="#biology-explorer">Explore Biology pathways</a></div>
 </div>
 </section>
 
