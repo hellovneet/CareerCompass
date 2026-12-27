@@ -213,68 +213,53 @@ render();
   window.CareerCompassCollegeFinder = function(career){
     const existing=document.getElementById("cc-college-finder");
     if(existing){ existing.scrollIntoView({behavior:"smooth",block:"center"}); return; }
-
-    const host=document.querySelector(".results") || document.getElementById("app");
+    const host=document.querySelector(".results") || document.getElementById("app") || document.getElementById("bio-results");
     if(!host) return;
-
     const box=document.createElement("div");
     box.id="cc-college-finder";
     box.className="cc-college-finder";
-    box.innerHTML=`<h3>🏫 Find real colleges for your direction</h3>
-      <p class="cc-sub">Choose your preferred state and budget. We'll show up to 3 relevant options from the bundled college dataset.</p>
+    const key=String(career||"").toLowerCase();
+    const groups=[
+      {match:/biology|health|medical|clinical|pharmacy|veterinary|nutrition|biotech|life.?science|agriculture/,label:"Biology & Healthcare",terms:["medical","aiims","health","pharmacy","nursing","veterinary","agriculture","biotech","science","university","college","institute"]},
+      {match:/technology|software|iot|engineering/,label:"Technology & Engineering",terms:["iit","nit","iiit","engineering","technology","computer","electronics"]},
+      {match:/business|management|finance|commerce/,label:"Business & Management",terms:["iim","management","commerce","business","finance","university"]},
+      {match:/creative|design|media|arts/,label:"Creative & Media",terms:["design","media","arts","fashion","university","college"]},
+      {match:/people|public service|humanities/,label:"Humanities & Public Service",terms:["arts","humanities","social","law","education","university","college"]}
+    ];
+    const group=groups.find(g=>g.match.test(key))||{label:"General",terms:[]};
+    box.innerHTML=`<h3>🏫 College suggestions</h3>
+      <p class="cc-sub">Suggested direction: <b>${esc(group.label)}</b>. Select a state if you want to narrow the results; leave it blank to search across India.</p>
       <div class="cc-fields">
-        <select id="cc-state" class="cc-field"><option value="">Select preferred state</option>${CC_STATE_OPTIONS.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>
-        <select id="cc-budget" class="cc-field"><option value="low">Budget Friendly</option><option value="mid">Moderate Budget</option><option value="any">Any Budget</option></select>
+        <select id="cc-state" class="cc-field"><option value="">All India · Any state</option>${CC_STATE_OPTIONS.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}<option value="Jharkhand">Jharkhand</option><option value="Chhattisgarh">Chhattisgarh</option><option value="Odisha">Odisha</option><option value="Uttarakhand">Uttarakhand</option><option value="Himachal Pradesh">Himachal Pradesh</option><option value="Andhra Pradesh">Andhra Pradesh</option><option value="Goa">Goa</option><option value="Assam">Assam</option><option value="Jammu & Kashmir">Jammu & Kashmir</option><option value="Tripura">Tripura</option><option value="Puducherry">Puducherry</option><option value="Meghalaya">Meghalaya</option><option value="Manipur">Manipur</option><option value="Mizoram">Mizoram</option><option value="Sikkim">Sikkim</option></select>
+        <select id="cc-budget" class="cc-field"><option value="any">Any budget</option><option value="low">Lowest listed fee first</option><option value="mid">Around ₹1.5 lakh fee first</option></select>
       </div>
       <button class="btn primary cc-find" id="cc-find" type="button">Find colleges →</button>
-      <div id="cc-college-results"></div>`;
+      <div id="cc-college-results"><div class="cc-note">Choose filters and press Find colleges.</div></div>`;
     host.appendChild(box);
     box.scrollIntoView({behavior:"smooth",block:"center"});
-
-    document.getElementById("cc-find").onclick=()=>{
-      const state=document.getElementById("cc-state").value;
-      const budget=document.getElementById("cc-budget").value;
-      const out=document.getElementById("cc-college-results");
-      if(!state){out.innerHTML='<div class="cc-note">Please select a state first.</div>';return}
-      out.innerHTML='<p class="cc-sub" style="margin-top:14px">Finding colleges…</p>';
-
-      try{
-        let list=CC_COLLEGES.filter(c=>String(c.state||"").trim().toLowerCase()===state.trim().toLowerCase() && c.fee!=null);
-        const key=String(career||"").toLowerCase();
-        let keys=key.includes("technology")||key.includes("iot")?
-          ["iit","nit","iiit","engineering","technology","computer","electronics","institute"]:
-          key.includes("business")||key.includes("management")?
-          ["iim","business","management","commerce","university","institute"]:
-          key.includes("finance")?
-          ["iim","commerce","finance","business","management","university","institute"]:
-          key.includes("creative")?
-          ["design","media","arts","fashion","university","institute"]:
-          key.includes("people")?
-          ["university","arts","government","college","institute"]:[];
-        const relevant=list.filter(c=>keys.some(k=>(String(c.name)+" "+String(c.type)).toLowerCase().includes(k)));
-        if(relevant.length>=3) list=relevant;
-
-        if(budget==="low") list.sort((a,b)=>(Number(a.fee)||Infinity)-(Number(b.fee)||Infinity));
-        else if(budget==="mid") list.sort((a,b)=>(Math.abs((Number(a.fee)||0)-150000)-Math.abs((Number(b.fee)||0)-150000)));
-        else list.sort((a,b)=>(Number(b.rating)||0)-(Number(a.rating)||0));
-        list=list.slice(0,3);
-
-        out.innerHTML=list.length?list.map((c,i)=>`<div class="cc-college">
-          <span class="cc-chip">${i===0?"Recommended":budget==="low"?"Budget-friendly":"College option"}</span>
-          <h4>${esc(c.name)}</h4>
-          <div class="cc-meta">${esc(c.city||"")} · ${esc(c.state||"")} · ${esc(c.type||"")}</div>
-          <div class="cc-chips">
-            <span class="cc-chip">UG fee estimate: ₹${Number(c.fee).toLocaleString("en-IN")}</span>
-            ${c.rating?`<span class="cc-chip">Rating ${esc(c.rating)}</span>`:""}
-            ${c.nirf?`<span class="cc-chip">NIRF #${esc(c.nirf)}</span>`:""}
-          </div>
-        </div>`).join("") :
-        '<div class="cc-note">No suitable colleges found for this state in the bundled dataset. Try another state.</div>';
-        out.innerHTML += '<div class="cc-note">Fee figures are dataset estimates, not live official fee quotes. Verify current fees, course availability, recognition and admissions on the official college website.</div>';
-      }catch(e){
-        console.error("College Finder error:",e);
-        out.innerHTML='<div class="cc-note">Something went wrong while filtering colleges. Please refresh and try again.</div>';
+    box.querySelector("#cc-find").onclick=()=>{
+      const state=box.querySelector("#cc-state").value;
+      const budget=box.querySelector("#cc-budget").value;
+      const out=box.querySelector("#cc-college-results");
+      let list=CC_COLLEGES.filter(c=>c && c.name && c.fee!=null && (!state || String(c.state||"").trim().toLowerCase()===state.toLowerCase()));
+      if(group.terms.length){
+        list=list.map(c=>{
+          const hay=(String(c.name)+" "+String(c.type)+" "+String(c.city)).toLowerCase();
+          const score=group.terms.reduce((n,t)=>n+(hay.includes(t)?1:0),0);
+          return {c,score};
+        }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.c);
       }
+      if(budget==="low") list.sort((a,b)=>Number(a.fee)-Number(b.fee));
+      else if(budget==="mid") list.sort((a,b)=>Math.abs(Number(a.fee)-150000)-Math.abs(Number(b.fee)-150000));
+      else list.sort((a,b)=>(Number(b.rating)||0)-(Number(a.rating)||0));
+      list=list.slice(0,8);
+      out.innerHTML=list.length?list.map((c,i)=>`<div class="cc-college">
+        <span class="cc-chip">${i===0?"Top listed match":"Suggested option"}</span>
+        <h4>${esc(c.name)}</h4>
+        <div class="cc-meta">${esc(c.city||"City not listed")} · ${esc(c.state||"State not listed")} · ${esc(c.type||"Institution")}</div>
+        <div class="cc-chips"><span class="cc-chip">Listed fee estimate: ₹${Number(c.fee).toLocaleString("en-IN")}</span>${c.rating?`<span class="cc-chip">Dataset rating: ${esc(c.rating)}</span>`:""}${c.nirf?`<span class="cc-chip">NIRF rank in dataset: ${esc(c.nirf)}</span>`:""}</div>
+      </div>`).join(""):'<div class="cc-note">No matching entries found with these filters. Try All India or another budget option.</div>';
+      out.innerHTML+='<div class="cc-note">Important: these are matches from the website’s bundled sample dataset, not live verified admissions or course listings. A college name match does not confirm that it offers your chosen course. Confirm course availability, eligibility, fees, recognition and admission dates on the official institution website before applying.</div>';
     };
   };
 })();
