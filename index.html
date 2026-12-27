@@ -271,15 +271,15 @@ render();
   window.CareerCompassCollegeFinder=function(career){
     const old=document.getElementById("cc-college-finder");
     if(old){old.remove();}
-    const host=document.querySelector(".results")||document.getElementById("app")||document.getElementById("bio-results");
+    const isBiology=/biology|healthcare/i.test(String(career||""));const host=isBiology?document.getElementById("bio-results"):(document.querySelector("#app .results")||document.getElementById("app"));
     if(!host)return;
     const key=String(career||"");
-    const group=CC_GROUPS.find(g=>g.test.test(key))||{label:"General career exploration",types:[],terms:[]};
+    let group=CC_GROUPS.find(g=>g.test.test(key))||{label:"General career exploration",types:[],terms:[]};
     const box=document.createElement("section");
     box.id="cc-college-finder";box.className="cc-college-finder";
     box.innerHTML=`<div class="cc-finder-head"><div><span class="cc-kicker">COLLEGE DISCOVERY</span><h3>Find colleges that fit your direction</h3><p class="cc-sub">Career direction: <b>${esc(group.label)}</b>. Filter the institution directory by state, type, fee and name.</p></div><button type="button" class="btn secondary" id="cc-close">Close</button></div>
       <div class="cc-fields">
-        <label class="cc-label">Search college / city<input id="cc-search" class="cc-field" type="search" placeholder="e.g. Agra, Delhi, IIT, University"></label>
+        <label class="cc-label">Career area<select id="cc-career" class="cc-field"><option value="Technology & Software">Technology & Software</option><option value="Business & Management">Business & Management</option><option value="Practical Technology / IoT">Practical Technology / IoT</option><option value="Creative & Digital Media">Creative & Digital Media</option><option value="Finance & Professional Studies">Finance & Professional Studies</option><option value="People & Public Service">People & Public Service</option><option value="Biology & Healthcare">Biology & Healthcare</option></select></label><label class="cc-label">Search college / city<input id="cc-search" class="cc-field" type="search" placeholder="e.g. Agra, Delhi, IIT, University"></label>
         <label class="cc-label">State / UT<select id="cc-state" class="cc-field"><option value="">All India</option>${CC_ALL_STATES.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select></label>
         <label class="cc-label">Institution type<select id="cc-type" class="cc-field"><option value="">All types</option>${[...new Set(CC_COLLEGES.map(c=>c.type).filter(Boolean))].sort().map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select></label>
         <label class="cc-label">Maximum listed annual fee<select id="cc-budget" class="cc-field"><option value="">Any fee</option><option value="50000">₹50,000</option><option value="100000">₹1,00,000</option><option value="150000">₹1,50,000</option><option value="250000">₹2,50,000</option><option value="500000">₹5,00,000</option></select></label>
@@ -291,8 +291,10 @@ render();
     host.appendChild(box);box.scrollIntoView({behavior:"smooth",block:"start"});
     box.querySelector("#cc-close").onclick=()=>box.remove();
     const render=()=>{
+      const selectedCareer=box.querySelector("#cc-career").value;group=CC_GROUPS.find(g=>g.test.test(selectedCareer))||{label:"General career exploration",types:[],terms:[]};
       const state=box.querySelector("#cc-state").value,type=box.querySelector("#cc-type").value;
       const budget=box.querySelector("#cc-budget").value,query=box.querySelector("#cc-search").value.trim().toLowerCase();
+      box.querySelector(".cc-sub b").textContent=group.label;
       const sort=box.querySelector("#cc-sort").value,out=box.querySelector("#cc-college-results");
       let rows=CC_COLLEGES.filter(c=>c&&c.name&&c.fee!=null&&(!state||c.state===state)&&(!type||c.type===type)&&(!budget||Number(c.fee)<=Number(budget)));
       if(query)rows=rows.filter(c=>(c.name+" "+(c.city||"")+" "+(c.state||"")+" "+(c.type||"")).toLowerCase().includes(query));
@@ -315,7 +317,9 @@ render();
       </article>`).join(""):'<div class="cc-empty"><b>No colleges matched those filters.</b><p>Try All India, remove the fee limit, or choose another institution type.</p></div>';
     };
     box.querySelector("#cc-find").onclick=render;
-    ["cc-search","cc-state","cc-type","cc-budget","cc-sort"].forEach(id=>box.querySelector("#"+id).addEventListener(id==="cc-search"?"input":"change",render));
+    ["cc-career","cc-search","cc-state","cc-type","cc-budget","cc-sort"].forEach(id=>box.querySelector("#"+id).addEventListener(id==="cc-search"?"input":"change",render));
+    box.querySelector("#cc-career").value=CC_GROUPS.find(g=>g.label===group.label)?key: "Technology & Software";
+    if(!CC_GROUPS.find(g=>g.label===group.label))box.querySelector("#cc-career").value="Technology & Software";
     render();
   };
 })();
