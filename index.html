@@ -3,94 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f8fd">
+<meta name="theme-color" content="#f7f9fd">
 <title>Career Compass | Start with Yourself</title>
 <style>
-:root{--blue:#3976d8;--deep:#1d3558;--ink:#172943;--muted:#78869a}
+:root{--blue:#3976d8;--ink:#1b2b45;--muted:#7c899c}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%}
-body{min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 44%,#fff 0%,#f9fbfe 43%,#edf3fb 100%);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
-.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.ambient:before,.ambient:after{content:"";position:absolute;border:1px solid rgba(92,139,207,.12);border-radius:50%}
-.ambient:before{width:410px;height:410px;top:-300px;right:-130px}
-.ambient:after{width:330px;height:330px;bottom:-255px;left:-110px}
-main{position:relative;width:min(100%,470px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 24px 27px}
-.brand{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:1.1px;color:#50627d}
-.brand-mark{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#e9f1fd;color:var(--blue);font-size:15px}
-.scene{position:relative;width:min(100%,360px);height:214px;margin:12px 0 8px}
-.scene:after{content:"";position:absolute;left:8%;right:8%;bottom:25px;height:18px;border-radius:50%;background:rgba(57,91,139,.07);filter:blur(8px)}
-.art{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.person{transform-origin:112px 142px;animation:lean 1.7s ease-in-out infinite}
-.arm{transform-origin:123px 91px;animation:reach 1.7s ease-in-out infinite}
-.ball{transform-origin:260px 143px;animation:roll 1.7s ease-in-out infinite}
-.spark{animation:twinkle 1.7s ease-in-out infinite}
-h1{margin:8px 0 8px;font-size:clamp(32px,7vw,39px);line-height:1.08;letter-spacing:-1.65px;font-weight:820;color:var(--ink)}
+body{min-height:100svh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#f4f7fc,#fff 55%,#edf3fb);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+main{display:flex;flex-direction:column;align-items:center;text-align:center}
+.brand{font-size:13px;font-weight:800;letter-spacing:1.8px;color:#63748d}
+h1{margin:22px 0 8px;font-size:clamp(31px,7vw,38px);line-height:1.1;letter-spacing:-1.5px;font-weight:800}
 h1 span{color:var(--blue)}
-.tagline{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
-.progress-wrap{width:190px;margin-top:28px}
-.progress{height:4px;border-radius:20px;background:#e4ebf5;overflow:hidden}
-.progress i{display:block;width:35%;height:100%;border-radius:20px;background:linear-gradient(90deg,#8bb2ed,#3976d8);animation:progress 1.35s cubic-bezier(.45,0,.55,1) infinite}
-.status{margin-top:12px;color:#91a0b4;font-size:9px;font-weight:800;letter-spacing:1.65px}
-.status:before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 1px 0;border-radius:50%;background:#6c9be3;box-shadow:0 0 0 3px #e7f0fd}
-@keyframes lean{0%,100%{transform:rotate(0)}45%,65%{transform:rotate(-2deg)}}
-@keyframes reach{0%,100%{transform:rotate(0)}45%,65%{transform:rotate(-5deg)}}
-@keyframes roll{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(13px) rotate(24deg)}}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-@keyframes progress{0%{transform:translateX(-115%)}100%{transform:translateX(310%)}}
-@media(max-width:390px){main{padding:22px 12px}.scene{height:190px}.brand{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.person,.arm,.ball,.spark,.progress i{animation:none}.progress i{width:100%}}
+.tagline{margin:0;color:var(--muted);font-size:14px}
+.loader{width:180px;margin-top:34px}
+.track{height:4px;border-radius:20px;background:#e5ebf4;overflow:hidden}
+.track i{display:block;width:38%;height:100%;border-radius:20px;background:var(--blue);animation:progress 1.2s ease-in-out infinite}
+.status{margin-top:13px;color:#94a0b1;font-size:9px;font-weight:800;letter-spacing:1.7px}
+@keyframes progress{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@media(prefers-reduced-motion:reduce){.track i{animation:none;width:100%}}
 </style>
 </head>
 <body>
-<div class="ambient" aria-hidden="true"></div>
 <main role="status" aria-live="polite" aria-label="Opening Career Compass">
-<div class="brand"><span class="brand-mark">✦</span> CAREER COMPASS</div>
-<div class="scene" aria-hidden="true">
-<svg class="art" viewBox="0 0 360 214" fill="none">
-<ellipse cx="180" cy="180" rx="145" ry="9" fill="#E9EFF8"/>
-<!-- small direction marks -->
-<path class="spark" d="M300 46v12M294 52h12" stroke="#80A6DC" stroke-width="2" stroke-linecap="round"/>
-<path class="spark" d="M65 80v8M61 84h8" stroke="#A9C3E7" stroke-width="1.8" stroke-linecap="round"/>
-<circle cx="320" cy="110" r="2.5" fill="#A9C3E7"/>
-<!-- compass rolling forward -->
-<g class="ball">
-<circle cx="260" cy="143" r="38" fill="#fff" stroke="#C8D9F0" stroke-width="2"/>
-<circle cx="260" cy="143" r="31" stroke="#DCE7F5" stroke-width="1.4"/>
-<path d="M260 111v7M260 168v7M228 143h7M285 143h7" stroke="#88A8D5" stroke-width="2" stroke-linecap="round"/>
-<path d="m274 126-8 21-20 13 8-21 20-13Z" fill="#3976D8" stroke="#245BAF" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="m254 139 12 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-<circle cx="260" cy="143" r="3" fill="#fff"/>
-</g>
-<!-- friendly student -->
-<g class="person">
-<path d="M92 145c-3 13-5 23-5 31h18l7-29M121 147l6 29h17l-7-38" fill="#294A78"/>
-<path d="M84 174h23c3 0 4 4 1 6H82c-4 0-4-4 2-6ZM127 174h17l8 5c3 2 1 5-2 5h-20l-3-10Z" fill="#1E3557"/>
-<path d="M91 91c-8 9-11 24-8 42l7 17c12 8 30 7 41-2l-1-40c-1-15-11-23-23-23-7 0-12 2-16 6Z" fill="#5F91D8" stroke="#3976B9" stroke-width="1.5"/>
-<path d="M94 105c-7 1-12-2-15-7" stroke="#F0B991" stroke-width="9" stroke-linecap="round"/>
-<path d="M126 103c7-4 13-2 18 4" stroke="#F0B991" stroke-width="9" stroke-linecap="round"/>
-<path d="M91 47c0-16 10-27 25-27 15 0 25 11 24 27l-3 18c-2 13-12 21-23 21-12 0-21-9-23-22l0-17Z" fill="#F2C09A" stroke="#DDA17B" stroke-width="1.4"/>
-<path d="M90 52c-6-17 4-36 24-37 18-1 30 11 28 30-7-2-13-8-16-16-8 8-19 13-34 12l-2 11Z" fill="#233C60"/>
-<path d="M99 57h1M122 57h1" stroke="#263B5B" stroke-width="3" stroke-linecap="round"/>
-<path d="M104 70c4 4 10 4 14 0" stroke="#B87561" stroke-width="2" stroke-linecap="round"/>
-<path d="M99 91c8 6 18 7 28 0" stroke="#F2C09A" stroke-width="3" stroke-linecap="round"/>
-</g>
-<!-- pushing hand / arm in front -->
-<g class="arm">
-<path d="M120 105c13-7 24-3 31 7l23 17" stroke="#5F91D8" stroke-width="13" stroke-linecap="round"/>
-<path d="M120 105c13-7 24-3 31 7l23 17" stroke="#3976B9" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M171 124c5-3 11 0 13 5 1 5-2 9-7 9-5 0-8-4-8-8" fill="#F2C09A" stroke="#DDA17B" stroke-width="1.2"/>
-</g>
-</svg>
-</div>
+<div class="brand">CAREER COMPASS</div>
 <h1>Start with <span>Yourself.</span></h1>
 <p class="tagline">Discover what moves you forward.</p>
-<div class="progress-wrap" aria-hidden="true"><div class="progress"><i></i></div></div>
-<div class="status">GETTING YOUR JOURNEY READY</div>
+<div class="loader" aria-hidden="true">
+<div class="track"><i></i></div>
+<div class="status">LOADING YOUR EXPERIENCE</div>
+</div>
 </main>
 <script>
 (function(){
   var destination='/home.html'+window.location.search+window.location.hash;
-  window.setTimeout(function(){window.location.replace(destination);},2400);
+  window.setTimeout(function(){window.location.replace(destination);},1600);
 })();
 </script>
 </body>
