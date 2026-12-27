@@ -614,5 +614,42 @@ header{background:rgba(255,255,255,.84);box-shadow:0 4px 18px rgba(31,58,101,.04
 .site-nav>a[aria-current="page"]:after{display:none}
 #biology-explorer:before,#roadmap:before,#student-hub:before{display:none}
 @media(prefers-reduced-motion:no-preference){.hero-inner,.card{animation:none}}
+
+<style>
+/* Subtle, consistent hover interactions */
+@media (hover:hover) and (pointer:fine) {
+  .btn,.site-nav>a,.opt,.feature,.card {
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease, color .2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(39,76,135,.13);
+  }
+  .site-nav>a:hover {
+    color: #285fae;
+    background: rgba(232,241,255,.82);
+    transform: translateY(-1px);
+  }
+  .opt:hover {
+    border-color: rgba(75,128,207,.38);
+    background: rgba(241,247,255,.96);
+    transform: translateY(-1px);
+  }
+  .feature:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(39,68,113,.09);
+    border-color: rgba(105,151,218,.32);
+  }
+  .card:hover {
+    box-shadow: 0 17px 44px rgba(38,65,108,.11), inset 0 1px 0 #fff;
+  }
+}
+.btn:focus-visible,.site-nav>a:focus-visible,.opt:focus-visible {
+  outline: 3px solid rgba(63,123,224,.3);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion:reduce) {
+  .btn,.site-nav>a,.opt,.feature,.card { transition: none !important; }
+}
 </style></body>
 </html>
