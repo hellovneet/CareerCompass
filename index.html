@@ -58,6 +58,62 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
 
 <main class="wrap"><div class="card"><div class="inner" id="app"></div></div></main>
 
+<section id="biology-explorer" style="max-width:900px;margin:0 auto 55px;padding:0 18px">
+<div class="card"><div class="inner">
+<div class="eyebrow">🧬 Dedicated pathway · PCB / PCMB</div>
+<h2 style="font-family:Manrope;margin:16px 0 8px">Biology students, your career options go far beyond MBBS.</h2>
+<p class="muted">Explore healthcare, pharmacy, life sciences, veterinary, agriculture and public-health pathways through a short interest-based assessment.</p>
+<div id="bio-start">
+<div class="features">
+<div class="feature"><b>Clinical care</b><small>Medicine, dentistry, nursing, physiotherapy and allied health.</small></div>
+<div class="feature"><b>Research & discovery</b><small>Biotechnology, microbiology, genetics and biochemistry.</small></div>
+<div class="feature"><b>Nature & health</b><small>Veterinary, agriculture, food science, nutrition and public health.</small></div>
+</div>
+<button class="btn primary" type="button" onclick="BioCompass.start()">Start Biology assessment →</button>
+</div>
+<div id="bio-quiz" hidden></div>
+<div id="bio-results" hidden></div>
+</div></div>
+</section>
+<script>
+(function(){
+const questions=[
+{q:"Which Biology area interests you most?",a:["Treating patients and clinical care","Medicines, drugs and pharmacy","Lab research, genetics and biotechnology","Animals, wildlife and veterinary care","Plants, farming and food science","Nutrition, fitness and public health"]},
+{q:"Where would you prefer to work?",a:["Hospital or clinic","Research or diagnostic laboratory","Pharmaceutical company","Farm, field or wildlife centre","Community health or nutrition centre"]},
+{q:"Which study route feels suitable?",a:["A long professional degree is fine","A 3–4 year undergraduate degree","Research and higher studies","I am still exploring"]},
+{q:"What matters most while choosing a course?",a:["Direct patient-care opportunities","Research and discovery","Variety of job sectors","Affordable and nearby education","Options for higher studies"]}
+];
+const paths=[
+{name:"Medical & Clinical Healthcare",courses:"MBBS, BDS, BAMS, BHMS, BPT, Nursing and allied-health programmes",keys:[0,0,0],detail:"Explore patient-care roles, course duration, clinical training and current entrance/admission rules. NEET-UG applies to specified medical programmes."},
+{name:"Pharmacy & Pharmaceutical Sciences",courses:"B.Pharm, Pharm.D and related pharmaceutical programmes",keys:[1,2,2],detail:"Compare pharmacy course structures, practical training, registration requirements and approved institutions."},
+{name:"Biotechnology & Life-science Research",courses:"B.Sc Biotechnology, Microbiology, Genetics, Biochemistry and related degrees",keys:[2,1,1],detail:"Explore laboratory work, research projects and higher-study options such as M.Sc and research programmes."},
+{name:"Veterinary & Animal Sciences",courses:"BVSc & AH and animal-science programmes",keys:[3,3,2],detail:"Explore animal healthcare and veterinary practice. Check current entrance, eligibility and recognition requirements."},
+{name:"Agriculture, Plant & Food Sciences",courses:"B.Sc Agriculture, Horticulture, Forestry and Food Science",keys:[4,3,2],detail:"Look into field visits, agricultural universities, practical training and admission routes."},
+{name:"Nutrition & Public Health",courses:"Nutrition, Dietetics, Public Health and selected allied-health programmes",keys:[5,4,2],detail:"Compare recognised programmes, supervised practical training and professional requirements."}
+];
+let answers=[],step=0;
+const el=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+el("bio-start").hidden=true;el("bio-results").hidden=true;el("bio-quiz").hidden=false;
+const q=questions[step];
+el("bio-quiz").innerHTML='<div class="topline"><span class="meta">BIOLOGY ASSESSMENT</span><span class="counter">'+(step+1)+' of '+questions.length+'</span></div><div class="progress"><div class="bar" style="width:'+((step+1)/questions.length*100)+'%"></div></div><h3 class="question">'+q.q+'</h3><div class="options">'+q.a.map((a,i)=>'<button type="button" class="opt '+(answers[step]===i?'sel':'')+'" data-answer="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+a+'</span></button>').join("")+'</div><div class="nav"><button type="button" class="btn secondary" id="bio-back">← Back</button><button type="button" class="btn primary" id="bio-next" '+(answers[step]===undefined?'disabled':'')+'>'+(step===questions.length-1?'Show my pathways':'Continue →')+'</button></div>';
+el("bio-quiz").querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{answers[step]=Number(b.dataset.answer);render();}));
+el("bio-back").addEventListener("click",()=>{if(step===0){el("bio-quiz").hidden=true;el("bio-start").hidden=false;}else{step--;render();}});
+el("bio-next").addEventListener("click",()=>{if(answers[step]===undefined)return;if(step<questions.length-1){step++;render();}else results();});
+}
+function results(){
+const ranked=paths.map(p=>({ ...p,score:p.keys.reduce((n,k,i)=>n+(answers[i]===k?1:0),0)})).sort((a,b)=>b.score-a.score);
+const top=ranked.slice(0,3);
+el("bio-quiz").hidden=true;el("bio-results").hidden=false;
+el("bio-results").innerHTML='<div class="topline"><span class="meta">YOUR BIOLOGY PATHWAYS</span><span class="counter">Assessment complete</span></div><h2 style="font-family:Manrope">Your Biology background opens multiple routes.</h2><p class="muted">These are exploration suggestions based on your preferences, not predictions or admission guarantees.</p>'+top.map((p,i)=>'<div class="result '+(i===0?'best':'')+'"><span class="rank">0'+(i+1)+' · '+(i===0?'TOP MATCH':'ALTERNATIVE')+'</span><h3>'+esc(p.name)+'</h3><p class="why"><b>Courses:</b> '+esc(p.courses)+'</p><p class="why">'+esc(p.detail)+'</p></div>').join("")+'<div class="section"><h3>Before applying</h3><div class="box"><ul><li>PCB/PCMB does not automatically make every course eligible; subject combinations and minimum marks vary.</li><li>NEET-UG is required for specified medical programmes; many other Biology degrees have separate university, state or merit-based admission routes.</li><li>Check the latest official prospectus, entrance notice, recognition, fees and practical-training details.</li><li>Compare course duration, total cost, location and the actual work involved.</li></ul></div></div><div class="actions"><button class="btn dark" id="bio-retry">↺ Retake assessment</button><button class="btn secondary" id="bio-colleges">🏫 Find colleges</button></div>';
+el("bio-retry").addEventListener("click",()=>{answers=[];step=0;el("bio-results").hidden=true;el("bio-start").hidden=false;});
+el("bio-colleges").addEventListener("click",()=>{if(typeof window.CareerCompassCollegeFinder==="function")window.CareerCompassCollegeFinder("Biology & Healthcare");else alert("College finder is not available right now.");});
+}
+window.BioCompass={start:()=>{answers=[];step=0;render();}};
+})();
+</script>
+
 <footer>Career Compass · An educational guidance prototype · <b>Developer: Vineet Sharma</b><br><span>Guidance support only. Always verify admissions, eligibility, fees and career requirements from official sources.</span></footer>
 
 <script>
