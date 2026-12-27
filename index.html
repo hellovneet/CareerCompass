@@ -208,7 +208,7 @@ window.BioCompass={start:()=>{answers=[];step=0;render();}};
 <div class="actions"><button class="btn primary" id="cc-login" type="button">Sign in</button><button class="btn secondary" id="cc-signup" type="button">Create account</button><button class="btn secondary" id="cc-google" type="button">Continue with Google</button></div>
 <button class="btn secondary" id="cc-reset" type="button">Forgot password?</button></div>
 <div id="cc-auth-status" class="muted" role="status" aria-live="polite" style="margin-top:10px"></div>
-<div id="cc-account-bar" hidden style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span id="cc-account-email"></span><button class="btn secondary" id="cc-logout" type="button">Sign out</button></div>
+<div id="cc-account-bar" hidden style="align-items:center;gap:12px;flex-wrap:wrap"><span id="cc-account-email"></span><button class="btn secondary" id="cc-logout" type="button">Sign out</button></div>
 </div>
 <div class="actions" style="margin:18px 0"><button class="btn primary" id="hub-student">Student mode</button><button class="btn secondary" id="hub-parent">Parent mode</button></div>
 <div id="hub-mode-note" class="muted" style="margin-bottom:16px">Student mode: focus on interests, skills and action steps.</div>
@@ -257,6 +257,7 @@ $("hub-mentor-ask").onclick=()=>{const answers={fit:"Compare your interests, str
 function mode(m){data.mode=m;save();$("hub-mode-note").textContent=m==="parent"?"Parent mode: review affordability, eligibility, safety, recognition and realistic alternatives together.":"Student mode: focus on interests, skills and action steps."; $("hub-parent").className="btn "+(m==="parent"?"primary":"secondary");$("hub-student").className="btn "+(m==="student"?"primary":"secondary");}
 $("hub-student").onclick=()=>mode("student");$("hub-parent").onclick=()=>mode("parent");
 async function enterWorkspace(user){
+if(currentUser?.id===user.id && !$("cc-private-hub").hidden)return;
 currentUser=user;
 $("cc-auth-form").hidden=true;$("cc-account-bar").hidden=false;$("cc-account-email").textContent=user.email||"Signed in";$("cc-auth-title").textContent="Your private workspace";$("cc-auth-help").textContent="Only this signed-in account can access its saved workspace.";
 $("cc-private-hub").hidden=false;
