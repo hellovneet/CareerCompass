@@ -590,5 +590,29 @@ footer{font-size:12px}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+</style><style>
+/* Restrained finish: clean glass, calm surfaces, minimal motion */
+body{background:linear-gradient(145deg,#f1f5fb 0%,#f8faff 55%,#eef3fa 100%)}
+body:before,body:after{display:none}
+header{background:rgba(255,255,255,.84);box-shadow:0 4px 18px rgba(31,58,101,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand:before{width:29px;height:29px;border-radius:9px;font-size:14px;box-shadow:none}
+.hero{min-height:390px;padding:68px 24px 64px;background:linear-gradient(125deg,#edf3fc 0%,#f7faff 58%,#eaf1fb 100%)}
+.hero:before,.hero:after{display:none}
+.hero h1{font-size:clamp(40px,5.4vw,64px);letter-spacing:-2.6px}
+.hero h1 span{background:none;color:#3976d8;text-shadow:none}
+.hero p{font-size:16px;line-height:1.65}
+.trustpill{box-shadow:none}
+.card{background:rgba(255,255,255,.86);box-shadow:0 12px 38px rgba(38,65,108,.075),inset 0 1px 0 #fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card:hover{box-shadow:0 14px 42px rgba(38,65,108,.09),inset 0 1px 0 #fff}
+.feature{background:rgba(255,255,255,.72);box-shadow:0 4px 14px rgba(40,68,112,.035);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.feature:before{display:none}
+.feature:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(39,68,113,.055)}
+.btn{transition:background .16s ease,border-color .16s ease,box-shadow .16s ease}
+.btn:hover{transform:none;filter:none}
+.hero-actions .primary:after{display:none}
+.site-nav>a[aria-current="page"]{box-shadow:inset 0 0 0 1px rgba(82,132,210,.14);background:rgba(236,244,255,.8)}
+.site-nav>a[aria-current="page"]:after{display:none}
+#biology-explorer:before,#roadmap:before,#student-hub:before{display:none}
+@media(prefers-reduced-motion:no-preference){.hero-inner,.card{animation:none}}
 </style></body>
 </html>
