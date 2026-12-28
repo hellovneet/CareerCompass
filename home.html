@@ -371,6 +371,21 @@ const Q=[
 ["confidence","How clear are you about your career today?",["I have one clear option","I have 2–3 options","I have no idea","I keep changing my mind"]]
 ];
 
+
+/* Expanded answer choices for every assessment field */
+const EXTRA_OPTIONS={
+stream:["PCM / PCMB","PCB / Biology","Diploma / Polytechnic","ITI / Skill training","Currently studying / Other"],
+interest:["Research, innovation & experiments","Data, statistics & business analysis","Sports, fitness & wellness","Defence, security & uniformed services","Agriculture technology & rural innovation","Social work, NGOs & community projects","Automobiles, EVs & mobility","Government exams & competitive preparation"],
+strength:["Observation, patience & accuracy","Teamwork & collaboration","Adaptability & learning quickly","Digital tools & troubleshooting","Decision-making under pressure","Manual dexterity & craftsmanship","Persuasion, negotiation & networking"],
+work:["Remote / work-from-home setup","Field visits and outdoor work","Research centre or testing facility","Startup or fast-changing team","Public-facing service environment","A mix of office and practical work"],
+goal:["International study or work opportunities","Work-life balance and personal time","A clear path to self-employment","Practical experience while learning","Research, innovation and invention","Leadership and responsibility"],
+study:["6-month certificate or short course","1-year certificate / diploma course","1–2 years of focused training","3-year degree is suitable","5+ years of professional study","Prefer to work first and study later"],
+style:["Collaborate with a team","Build a prototype and test it","Observe and improve gradually","Set a target and track progress","Learn from a mentor or expert","Practise repeatedly until confident"],
+impact:["Create jobs or build a business","Improve safety and security","Make technology accessible","Support children and education","Improve health and quality of life","Develop villages and local communities","Protect the environment and resources","Make systems faster and more efficient"],
+confidence:["I need help understanding my strengths","I want to compare courses first","I know my stream but not my career","I want a short course and quick skills","I want a degree plus practical skills"]
+};
+Q.forEach(q=>{(EXTRA_OPTIONS[q[0]]||[]).forEach(option=>{if(!q[2].includes(option))q[2].push(option);});});
+
 const C=[
 ["Software, AI & Data",["Science","Commerce","Arts / Humanities","Vocational / Other"],["software","data","logic"],"Explore software development, AI, data analysis, cloud and product technology. Your answers suggest interest in digital problem-solving.","Try a small coding or data project and compare degree, diploma and portfolio-based routes."],
 ["Cybersecurity & Networks",["Science","Commerce","Vocational / Other"],["cyber","software","logic"],"Explore cybersecurity, networking, digital forensics and information security.","Try a beginner networking or defensive-security lab and check recognised course pathways."],
@@ -391,6 +406,32 @@ const C=[
 ["Skilled Technical & Trade Careers",["Vocational / Other","Science"],["skilled","practical","hands"],"Explore technician, electrical, mechanical, construction, repair and advanced vocational pathways.","Compare recognised ITI, diploma, apprenticeship and safety-certification routes."],
 ["Social Impact & Community Development",["Arts / Humanities","Commerce","Science","Vocational / Other"],["social","people","communication"],"Explore social work, community development, NGO programmes and public-service initiatives.","Try volunteering and check the qualifications required for professional social-work roles."]
 ];
+
+
+const COURSE_GUIDE={
+"Software, AI & Data":["6 months: Python basics, web development, data analytics or AI foundations.","1 year: Advanced web development, full-stack foundations, data analytics or cloud-support diploma."],
+"Cybersecurity & Networks":["6 months: Networking fundamentals, Linux basics or cybersecurity foundations.","1 year: Network administration, SOC analyst foundations or cybersecurity diploma."],
+"Engineering & Core Technology":["6 months: CAD basics, electronics prototyping or industrial safety fundamentals.","1 year: CAD/CAM, electrical technician or electronics technician programme."],
+"IoT, Robotics & Embedded Systems":["6 months: Arduino/ESP32, sensors, PCB basics or IoT foundations.","1 year: Embedded systems, industrial automation or robotics technician programme."],
+"Business, Management & Entrepreneurship":["6 months: Digital marketing, business communication or entrepreneurship basics.","1 year: Business operations, sales management or office administration programme."],
+"Finance, Accounting & Economics":["6 months: Tally/accounting basics, Excel or financial modelling foundations.","1 year: Accounting technician, taxation or banking/finance operations programme."],
+"Law, Policy & Governance":["6 months: Legal research, office documentation or public-policy foundations.","1 year: Paralegal/legal assistant or public administration certificate, where recognised."],
+"Healthcare & Allied Health":["6 months: First-aid/CPR or healthcare administration basics from an appropriately recognised provider.","1 year: An approved healthcare/paramedical certificate only after checking state and regulator recognition."],
+"Life Sciences & Research":["6 months: Laboratory safety, scientific data handling or bioinformatics foundations.","1 year: A recognised lab-technician or applied life-science certificate, subject to eligibility."],
+"Agriculture, Food & Environment":["6 months: Organic farming, food-processing or GIS/agri-tech foundations.","1 year: Agriculture extension, food-processing or horticulture skill programme."],
+"Education, Psychology & Counselling":["6 months: Teaching assistance, learning support or educational technology foundations.","1 year: Early-childhood education or teaching-support certificate; check recognition and role limits."],
+"Design, Architecture & Creative Technology":["6 months: UI/UX, graphic design, CAD or motion-design foundations.","1 year: Professional portfolio-focused design, animation or CAD programme."],
+"Media, Writing & Communication":["6 months: Content writing, video editing, journalism or social-media production.","1 year: Digital media, mass-communication or video-production certificate/diploma."],
+"Government & Public Administration":["6 months: Computer skills, typing, reasoning or exam-foundation preparation.","1 year: Structured competitive-exam preparation or public-administration foundation programme."],
+"Hospitality, Tourism & Events":["6 months: Front-office, food-service or event operations skills.","1 year: Hospitality operations, travel and tourism or event-management certificate/diploma."],
+"Logistics, Supply Chain & Operations":["6 months: Inventory management, Excel or logistics fundamentals.","1 year: Supply-chain, warehouse operations or logistics-management certificate/diploma."],
+"Skilled Technical & Trade Careers":["6 months: A focused trade skill such as basic electrical, repair or welding, with safety training.","1 year: Recognised technician/trade programme or apprenticeship-linked training."],
+"Social Impact & Community Development":["6 months: Community outreach, project coordination or NGO operations foundations.","1 year: Community development, social-sector operations or field-work certificate."]
+};
+function courseGuide(name){
+const g=COURSE_GUIDE[name]||["6 months: A focused beginner certificate related to this field.","1 year: A structured certificate or diploma related to this field."];
+return '<div class="section"><h3>Course recommendations · short and 1-year routes</h3><div class="grid"><div class="box"><b>6-month course ideas</b><p>'+g[0]+'</p></div><div class="box"><b>1-year course ideas</b><p>'+g[1]+'</p></div></div><p class="cc-note">These are pathway ideas, not guaranteed qualifications or job licences. Availability, entry criteria, recognition and duration vary by institute and state. Verify the official prospectus before paying fees. Short courses do not replace regulated degrees or licences.</p></div>';
+}
 
 let A={},idx=-1;
 function app(){return document.getElementById("app")}
@@ -480,6 +521,7 @@ ${top.map((c,n)=>`<div class="result ${n===0?'best':''}">
 <h3 style="margin:10px 0 5px">${c[0]}</h3><p class="why">${c[3]}</p>
 <div class="tags">${c.reasons.map(r=>`<span class="tag">✓ ${r}</span>`).join("")}</div>
 <p class="why"><b>Try next:</b> ${c[4]}</p></div>`).join("")}
+${courseGuide(top[0][0])}
 <div class="section"><h3>Other career clusters included</h3><div class="tags">${ranked.slice(3).map(c=>`<span class="tag">${c[0]}</span>`).join("")}</div></div>
 <div class="section"><h3>Your next 7 days</h3><div class="grid">
 <div class="box"><b>01 · Explore</b><p>Read about the field and look at real beginner tasks.</p></div>
