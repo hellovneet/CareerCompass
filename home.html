@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
 </div>
 <div class="actions" style="margin:18px 0"><button class="btn primary" id="hub-student">Student mode</button><button class="btn secondary" id="hub-parent">Parent mode</button></div>
 <div id="hub-mode-note" class="muted" style="margin-bottom:16px">Student mode: focus on interests, skills and action steps.</div>
-<div id="cc-private-hub" hidden><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+<div id="cc-private-hub" hidden><div class="cc-mentor-topnote"><span>AI CAREER SUPPORT</span><a href="#hub-mentor-chat">Open AI Career Mentor ↓</a></div><section class="feature cc-mentor-studio" style="padding:20px"><div class="eyebrow">LIVE AI-POWERED GUIDANCE</div><h3>🧭 AI Career Mentor</h3><p class="muted">Talk through career choices, courses, skills, entrance preparation and next steps. The mentor remembers the recent messages in this chat while the page stays open.</p><div class="cc-mentor-profile"><label for="hub-mentor-interest">Your interests / career options (optional)</label><input id="hub-mentor-interest" class="input" maxlength="240" placeholder="e.g. IoT, healthcare, design, government exams"><label for="hub-mentor-strength">Your strengths / subjects (optional)</label><input id="hub-mentor-strength" class="input" maxlength="240" placeholder="e.g. maths, communication, biology, practical work"><label for="hub-mentor-constraint">Your constraints (optional)</label><input id="hub-mentor-constraint" class="input" maxlength="240" placeholder="e.g. budget, preferred city, time available"></div><div id="hub-mentor-chat" class="cc-mentor-chat" role="log" aria-live="polite" aria-label="Career mentor conversation"><div class="cc-mentor-welcome"><strong>CareerCompass Mentor</strong><p>Hi! Tell me what you’re thinking about. We can explore your options step by step. 😊</p></div></div><form id="hub-mentor-form" class="cc-mentor-compose"><label class="cc-sr-only" for="hub-mentor-message">Your message</label><textarea id="hub-mentor-message" rows="3" maxlength="4000" placeholder="Ask anything about your career or studies…" required></textarea><div class="cc-mentor-actions"><span id="hub-mentor-status" class="muted" role="status">Your conversation is kept in this page session.</span><div><button class="btn secondary" id="hub-mentor-clear" type="button">New chat</button> <button class="btn primary" id="hub-mentor-send" type="submit">Send message</button></div></div></form><p class="muted" style="font-size:12px;margin-top:12px">AI responses can be inaccurate. Verify course recognition, eligibility, fees, scholarship rules and deadlines with official sources. Do not share passwords, OTPs or identity numbers.</p></section><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
 <section class="feature" style="padding:18px"><h3>📊 Personal dashboard</h3><p class="muted">Track your progress through the roadmap.</p><div id="hub-progress" style="font-weight:800;font-size:24px">0%</div><div class="progress"><div class="bar" id="hub-progress-bar" style="width:0%"></div></div><div id="hub-tasks" style="display:grid;gap:9px;margin-top:12px"></div></section>
 <section class="feature" style="padding:18px"><h3>🧩 Skill gap planner</h3><p class="muted">Choose a career area and mark skills you already have. This is a starter checklist, not a formal assessment.</p><select id="hub-career" class="input" style="width:100%;padding:10px;border-radius:9px"><option>Technology & Software</option><option>Business & Management</option><option>Practical Technology / IoT</option><option>Creative & Digital Media</option><option>Finance & Professional Studies</option><option>People & Public Service</option><option>Biology & Healthcare</option></select><div id="hub-skills" style="display:grid;gap:8px;margin-top:12px"></div></section>
 <section class="feature" style="padding:18px"><h3>🏫 College comparison workspace</h3><p class="muted">Enter up to three colleges from your shortlist and compare the details you verify. This does not create or verify college data.</p><div id="hub-colleges" style="display:grid;gap:8px"></div><button class="btn secondary" id="hub-add-college" style="margin-top:10px">+ Add college</button><div id="hub-compare-output" style="margin-top:12px;overflow:auto"></div></section>
@@ -117,7 +117,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
 <section class="feature" style="padding:18px"><h3>🗓️ Entrance exam tracker</h3><p class="muted">Add exams and dates from official notifications. No dates are pre-filled because schedules change.</p><input id="hub-exam-name" class="input" placeholder="Exam name" style="width:100%;padding:10px;margin:4px 0"><input id="hub-exam-date" type="date" class="input" style="width:100%;padding:10px;margin:4px 0"><button class="btn secondary" id="hub-add-exam">Add exam</button><div id="hub-exam-list" style="margin-top:10px"></div></section>
 <section class="feature" style="padding:18px"><h3>🧭 Career reality check</h3><p class="muted">Before choosing a path, investigate:</p><ul><li>Typical day-to-day responsibilities</li><li>Study duration and ongoing learning</li><li>Work environment and practical demands</li><li>Costs, location and financial trade-offs</li><li>Entry requirements and realistic alternatives</li></ul><p class="muted">Talk to a student or professional in the field before making a major decision.</p></section>
 <section class="feature" style="padding:18px"><h3>🪪 Student portfolio builder</h3><p class="muted">Create a simple profile you can print or save as PDF.</p><input id="hub-name" class="input" placeholder="Your name" style="width:100%;padding:10px;margin:4px 0"><input id="hub-interests" class="input" placeholder="Career interests" style="width:100%;padding:10px;margin:4px 0"><textarea id="hub-achievements" class="input" placeholder="Skills, projects, certificates and achievements" style="width:100%;padding:10px;margin:4px 0;min-height:90px"></textarea><button class="btn secondary" id="hub-print">Preview / print portfolio</button></section>
-<section class="feature cc-mentor-studio" style="padding:20px"><div class="eyebrow">LIVE AI-POWERED GUIDANCE</div><h3>🧭 AI Career Mentor</h3><p class="muted">Talk through career choices, courses, skills, entrance preparation and next steps. The mentor remembers the recent messages in this chat while the page stays open.</p><div class="cc-mentor-profile"><label for="hub-mentor-interest">Your interests / career options (optional)</label><input id="hub-mentor-interest" class="input" maxlength="240" placeholder="e.g. IoT, healthcare, design, government exams"><label for="hub-mentor-strength">Your strengths / subjects (optional)</label><input id="hub-mentor-strength" class="input" maxlength="240" placeholder="e.g. maths, communication, biology, practical work"><label for="hub-mentor-constraint">Your constraints (optional)</label><input id="hub-mentor-constraint" class="input" maxlength="240" placeholder="e.g. budget, preferred city, time available"></div><div id="hub-mentor-chat" class="cc-mentor-chat" role="log" aria-live="polite" aria-label="Career mentor conversation"><div class="cc-mentor-welcome"><strong>CareerCompass Mentor</strong><p>Hi! Tell me what you’re thinking about. We can explore your options step by step. 😊</p></div></div><form id="hub-mentor-form" class="cc-mentor-compose"><label class="cc-sr-only" for="hub-mentor-message">Your message</label><textarea id="hub-mentor-message" rows="3" maxlength="4000" placeholder="Ask anything about your career or studies…" required></textarea><div class="cc-mentor-actions"><span id="hub-mentor-status" class="muted" role="status">Your conversation is kept in this page session.</span><div><button class="btn secondary" id="hub-mentor-clear" type="button">New chat</button> <button class="btn primary" id="hub-mentor-send" type="submit">Send message</button></div></div></form><p class="muted" style="font-size:12px;margin-top:12px">AI responses can be inaccurate. Verify course recognition, eligibility, fees, scholarship rules and deadlines with official sources. Do not share passwords, OTPs or identity numbers.</p></section>
+
 </div>
 <p class="muted" style="margin-top:18px;font-size:12px">Your saved workspace is private to your signed-in account. Scholarship and exam information still requires official verification; this platform does not submit applications.</p></div>
 </div></div>
@@ -2775,6 +2775,65 @@ footer b{color:#fffdf5!important}
 #cc-admin-panel h2,#cc-admin-panel h3,#cc-admin-panel p,#cc-admin-panel label,#cc-admin-panel .muted,#cc-admin-panel [role="status"]{color:#29271f!important;opacity:1!important;text-shadow:none!important}
 #cc-admin-panel .inner{color:#29271f!important}
 #cc-admin-panel table,#cc-admin-panel th,#cc-admin-panel td{color:#29271f!important}
+</style>
+
+<style>
+/* Student Hub and AI mentor visibility/accessibility fix */
+#student-hub #hub-mode-note{
+ display:block!important;color:#29271f!important;background:#f3eddf!important;
+ border:1px solid #c9b99d!important;border-left:4px solid #9a6040!important;
+ border-radius:9px!important;padding:12px 14px!important;font-weight:650!important;
+ opacity:1!important;line-height:1.55!important;
+}
+#student-hub #hub-student,#student-hub #hub-parent{
+ color:#fffaf0!important;opacity:1!important;text-shadow:none!important;
+}
+#student-hub #cc-private-hub{color:#29271f!important}
+#student-hub #cc-private-hub h3,
+#student-hub #cc-private-hub p,
+#student-hub #cc-private-hub li,
+#student-hub #cc-private-hub label,
+#student-hub #cc-private-hub .muted{
+ color:#29271f!important;opacity:1!important;text-shadow:none!important;
+}
+#student-hub .cc-mentor-studio{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ margin:16px 0 20px!important;padding:20px!important;
+ background:#f6f1e7!important;border:1px solid #cbb99e!important;
+ border-top:4px solid #9a6040!important;border-radius:16px!important;
+ color:#29271f!important;
+}
+#student-hub .cc-mentor-studio h3,
+#student-hub .cc-mentor-studio p,
+#student-hub .cc-mentor-studio label,
+#student-hub .cc-mentor-studio .eyebrow{
+ color:#29271f!important;opacity:1!important;
+}
+#student-hub .cc-mentor-chat{
+ background:#e9e2d5!important;border:1px solid #b9aa93!important;
+}
+#student-hub .cc-mentor-welcome,
+#student-hub .cc-mentor-message{
+ color:#29271f!important;background:#fffdf7!important;
+ border:1px solid #c9bda9!important;
+}
+#student-hub .cc-mentor-message.is-user{background:#efe0cf!important}
+#student-hub .cc-mentor-message strong,
+#student-hub .cc-mentor-message p,
+#student-hub .cc-mentor-welcome strong,
+#student-hub .cc-mentor-welcome p{color:#29271f!important;opacity:1!important}
+#student-hub .cc-mentor-compose textarea{
+ color:#29271f!important;background:#fffdf7!important;border:1px solid #9f927d!important;
+}
+#student-hub .cc-mentor-actions .muted{color:#494337!important}
+.cc-mentor-topnote{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+ margin:18px 0 0;padding:12px 15px;border-radius:12px;
+ background:#344536;color:#fff8e9;font-weight:750;
+}
+.cc-mentor-topnote span{letter-spacing:.08em;font-size:12px}
+.cc-mentor-topnote a{color:#fff8e9!important;font-weight:750;text-decoration:underline}
+@media(max-width:600px){.cc-mentor-topnote{align-items:flex-start;flex-direction:column}}
 </style>
 </body>
 </html>
