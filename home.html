@@ -361,23 +361,35 @@ client.auth.getSession().then(({data:sessionData,error})=>{if(error)status(error
 <script>
 const Q=[
 ["stream","What did you study in Class 12?",["Science","Commerce","Arts / Humanities","Vocational / Other"]],
-["interest","Which activity naturally keeps your attention?",["Coding, technology & gadgets","Business, money & planning","People, society & communication","Design, writing & creativity","Machines, electronics & practical work"]],
-["strength","What are you usually strongest at?",["Logic, maths & problem solving","Communication & explaining","Creative ideas & visual thinking","Planning, organising & leadership","Hands-on building / fixing"]],
-["work","Which work environment sounds best?",["Computer / technology based","Business / corporate","Field / practical","People-facing","Creative / media"]],
-["goal","What matters most right now?",["Long-term growth","Getting job-ready sooner","Affordable education","Professional qualification","Business / freelancing"]],
-["study","How do you feel about further study?",["4+ years is fine","2–3 years is comfortable","Prefer shorter skill-based routes","Not sure yet"]],
-["style","When something is difficult, you usually...",["Break it into logical steps","Ask people and discuss it","Try a creative approach","Plan and organise first","Learn by doing"]],
-["impact","What kind of work would feel meaningful?",["Build useful technology","Grow/manage a business","Help people directly","Create ideas/content","Solve real-world technical problems"]],
+["interest","Which activity naturally keeps your attention?",["Coding, software & artificial intelligence","Cybersecurity, networks & digital safety","Engineering, machines & electronics","Business, entrepreneurship & marketing","Finance, accounting & investment","Healthcare, biology & helping patients","Law, justice & public policy","Teaching, psychology & understanding people","Design, architecture & visual creativity","Writing, journalism & digital media","Agriculture, environment & animals","Travel, hospitality & event management","Government, administration & public service","Hands-on repair, construction & skilled work"]],
+["strength","What are you usually strongest at?",["Logic, maths, data & problem solving","Computers, technology & learning software","Science, biology & careful observation","Communication, debate & explaining ideas","Numbers, accounts & financial planning","Creative ideas, drawing & visual thinking","Planning, organising & leadership","Empathy, listening & supporting others","Building, repairing & practical work","Research, reading & detailed analysis"]],
+["work","Which work environment sounds best?",["Software, computers or a technology lab","Engineering site, workshop or factory","Hospital, clinic or healthcare setting","Office, business or finance organisation","Court, legal office or public institution","School, university or counselling setting","Studio, design desk or media organisation","Farm, field, laboratory or outdoors","Travel, hotel, events or customer service","Government office or community organisation","Independent work, freelancing or my own business"]],
+["goal","What matters most right now?",["Long-term growth and learning","Getting job-ready sooner","Affordable education and low debt","A recognised professional qualification","Stable public-sector or government work","Business ownership or freelancing","Helping people or making social impact","Creative freedom and flexible work"]],
+["study","How do you feel about further study?",["4+ years is fine","2–3 years is comfortable","Prefer shorter skill-based routes","Open to professional exams / certifications","Not sure yet"]],
+["style","When something is difficult, you usually...",["Break it into logical steps","Research facts and analyse carefully","Ask people and discuss it","Try a creative approach","Plan and organise first","Learn by doing and experimenting"]],
+["impact","What kind of work would feel meaningful?",["Build software, AI or digital products","Protect systems and solve cyber problems","Design machines, devices or infrastructure","Improve business, finance or organisations","Support health, patients or scientific discovery","Teach, guide or support people's wellbeing","Defend rights and improve public systems","Create designs, stories or media","Protect nature, improve food or animal welfare","Manage travel, services or large operations","Solve practical problems with skilled work"]],
 ["confidence","How clear are you about your career today?",["I have one clear option","I have 2–3 options","I have no idea","I keep changing my mind"]]
 ];
 
 const C=[
-["Technology & Software",["Science","Commerce","Arts / Humanities","Vocational / Other"],["tech","logic","growth"],"Your answers show a strong connection with digital problem-solving and technology.","Try one beginner coding/web task before choosing a specific course."],
-["Business & Management",["Commerce","Science","Arts / Humanities","Vocational / Other"],["business","people","growth"],"Your profile points toward planning, communication, business thinking and leadership.","Try a small business, sales or marketing activity and see how it feels."],
-["Practical Technology / IoT",["Science","Vocational / Other"],["practical","tech","logic"],"You appear comfortable with hands-on technical work and solving real-world problems.","Build one small electronics/Arduino-style project before committing."],
-["Creative & Digital Media",["Arts / Humanities","Science","Commerce","Vocational / Other"],["creative","people","flex"],"Your answers show signals around creativity, communication and making ideas visible.","Create one small design, video, UI or content project."],
-["Finance & Professional Studies",["Commerce"],["business","logic","professional"],"You show signals for structured study, numbers and professional pathways.","Explore the actual qualification route and speak with a current student."],
-["People & Public Service",["Arts / Humanities","Commerce","Science","Vocational / Other"],["people","communication","stable"],"Your profile has a meaningful fit with people-facing work and communication.","Try teaching, volunteering or a communication-heavy activity."]
+["Software, AI & Data",["Science","Commerce","Arts / Humanities","Vocational / Other"],["software","data","logic"],"Explore software development, AI, data analysis, cloud and product technology. Your answers suggest interest in digital problem-solving.","Try a small coding or data project and compare degree, diploma and portfolio-based routes."],
+["Cybersecurity & Networks",["Science","Commerce","Vocational / Other"],["cyber","software","logic"],"Explore cybersecurity, networking, digital forensics and information security.","Try a beginner networking or defensive-security lab and check recognised course pathways."],
+["Engineering & Core Technology",["Science","Vocational / Other"],["engineering","logic","practical"],"Explore mechanical, electrical, civil, electronics and related engineering disciplines.","Compare the actual subjects, labs, accreditation and entrance requirements before selecting a branch."],
+["IoT, Robotics & Embedded Systems",["Science","Vocational / Other"],["iot","engineering","practical"],"Explore connected devices, embedded systems, automation, robotics and electronics.","Build a small sensor or microcontroller project and document what you learn."],
+["Business, Management & Entrepreneurship",["Commerce","Science","Arts / Humanities","Vocational / Other"],["business","leadership","growth"],"Explore management, marketing, sales, operations, entrepreneurship and business development.","Try a small market-research, sales or business-planning activity."],
+["Finance, Accounting & Economics",["Commerce","Science","Arts / Humanities"],["finance","numbers","professional"],"Explore accounting, banking, economics, financial analysis and investment-related study.","Compare professional qualifications, degree requirements and the day-to-day work in each role."],
+["Law, Policy & Governance",["Arts / Humanities","Commerce","Science"],["law","communication","analysis"],"Explore legal studies, advocacy, compliance, public policy and governance.","Read about the relevant law entrance routes and speak with a law student or practitioner."],
+["Healthcare & Allied Health",["Science"],["health","people","professional"],"Explore medicine and recognised allied-health areas such as nursing, physiotherapy, diagnostics and healthcare technology.","Check current subject eligibility, licensing, clinical training and official admission requirements."],
+["Life Sciences & Research",["Science"],["life","research","analysis"],"Explore biotechnology, microbiology, genetics, biochemistry and laboratory research.","Try a science project and compare laboratory exposure, higher-study options and research careers."],
+["Agriculture, Food & Environment",["Science","Vocational / Other"],["agriculture","environment","practical"],"Explore agriculture, horticulture, food science, forestry, animal sciences and environmental work.","Look into field visits, practical training, recognised programmes and local opportunities."],
+["Education, Psychology & Counselling",["Arts / Humanities","Science","Commerce"],["education","people","communication"],"Explore teaching, educational technology, psychology and eligible counselling-related pathways.","Check qualification and registration rules for the specific role; try tutoring or mentoring."],
+["Design, Architecture & Creative Technology",["Arts / Humanities","Science","Commerce","Vocational / Other"],["design","creative","visual"],"Explore graphic and UI/UX design, animation, architecture and creative technology.","Build a small portfolio and check entrance, drawing, mathematics and course-specific requirements."],
+["Media, Writing & Communication",["Arts / Humanities","Commerce","Science"],["media","creative","communication"],"Explore journalism, content, public relations, film, digital media and communication.","Create a short article, video or campaign and compare practical portfolio expectations."],
+["Government & Public Administration",["Arts / Humanities","Commerce","Science","Vocational / Other"],["government","stable","analysis"],"Explore public administration, civil services, public-sector roles and policy-related work.","Identify the exact exam or recruitment route, eligibility, syllabus and preparation timeline."],
+["Hospitality, Tourism & Events",["Arts / Humanities","Commerce","Vocational / Other"],["hospitality","people","operations"],"Explore hotel management, tourism, event management and customer experience.","Talk to someone in the industry and compare internships, shift patterns and course placements."],
+["Logistics, Supply Chain & Operations",["Commerce","Science","Vocational / Other"],["logistics","operations","planning"],"Explore supply chain, transport, procurement, quality and operations management.","Try a simple inventory or process-planning exercise and compare relevant qualifications."],
+["Skilled Technical & Trade Careers",["Vocational / Other","Science"],["skilled","practical","hands"],"Explore technician, electrical, mechanical, construction, repair and advanced vocational pathways.","Compare recognised ITI, diploma, apprenticeship and safety-certification routes."],
+["Social Impact & Community Development",["Arts / Humanities","Commerce","Science","Vocational / Other"],["social","people","communication"],"Explore social work, community development, NGO programmes and public-service initiatives.","Try volunteering and check the qualifications required for professional social-work roles."]
 ];
 
 let A={},idx=-1;
@@ -407,24 +419,68 @@ app().innerHTML=`<div class="topline"><span class="meta">CAREER ASSESSMENT</span
 function ans(k){let q=Q.find(x=>x[0]===k);return q?q[2][A[k]]:""}
 function all(){return Object.keys(A).map(ans).join(" ").toLowerCase()}
 function results(){
-let stream=ans("stream"),t=all();
-const M={tech:["coding","technology","computer","tech"],logic:["logic","maths","problem","logic"],business:["business","money","planning","business"],people:["people","communication","society","people"],creative:["design","writing","creativity","creative"],practical:["practical","machines","electronics","hands-on","practical"],growth:["long-term","growth","growth"],flex:["flexible","freelancing","flex"],professional:["professional","qualification","professional"],stable:["stable"]};
+let stream=ans("stream"),selected=Object.values(A).map(x=>String(x||"").toLowerCase());
+const M={
+software:["coding","software","artificial intelligence","digital products","computers","technology","computer"],
+data:["data","maths","numbers","logic","analysis","research","problem solving"],
+logic:["logic","maths","problem solving","engineering","analyse","analysis"],
+cyber:["cybersecurity","networks","digital safety","cyber problems","protect systems"],
+engineering:["engineering","machines","electronics","infrastructure","factory","device"],
+practical:["practical","building","repairing","workshop","experimenting","hands-on","field"],
+iot:["iot","connected devices","sensor","microcontroller","robotics","automation","embedded"],
+business:["business","entrepreneurship","marketing","sales","finance","organisation","organisations"],
+leadership:["leadership","planning","organising","management","operations"],
+growth:["long-term","growth","learning","business ownership"],
+finance:["finance","accounting","investment","numbers","accounts","financial planning","banking","economics"],
+numbers:["numbers","maths","accounts","financial planning","data"],
+professional:["professional qualification","recognised professional qualification","professional exams","certifications","qualification"],
+law:["law","justice","policy","court","legal","rights","public systems","debate"],
+communication:["communication","debate","explaining","writing","media","people","discuss","journalism"],
+analysis:["research","reading","detailed analysis","analyse","facts","careful observation","logic"],
+health:["healthcare","biology","patients","hospital","clinic","health","medical","science","wellbeing"],
+people:["people","helping patients","supporting others","empathy","listening","teaching","guide","wellbeing","customer service"],
+life:["biology","scientific discovery","science","laboratory","research","animals","food"],
+research:["research","reading","analysis","laboratory","science","careful observation"],
+agriculture:["agriculture","farm","food","animals","field","plant","nature"],
+environment:["environment","nature","outdoors","animals","food","protect nature"],
+education:["teaching","school","university","counselling","guide","support people's wellbeing"],
+design:["design","architecture","visual","drawing","creative","studio"],
+creative:["creative","design","writing","stories","media","visual","video"],
+visual:["drawing","visual","design","architecture","studio"],
+media:["writing","journalism","digital media","stories","media","content"],
+government:["government","public-sector","public service","public institution","public systems","stable"],
+stable:["stable","government","public-sector"],
+hospitality:["travel","hotel","events","hospitality","customer service"],
+operations:["operations","manage travel","services","planning","organisations","factory"],
+logistics:["logistics","supply chain","transport","inventory","operations"],
+planning:["planning","organising","leadership","inventory","process"],
+skilled:["skilled work","repair","construction","hands-on","technician","workshop"],
+hands:["hands-on","repairing","building","practical","experimenting"],
+social:["social impact","community","helping people","public service","volunteering"]
+};
+const LABELS={software:"Digital technology",data:"Data & analysis",logic:"Logical problem-solving",cyber:"Cybersecurity",engineering:"Engineering",practical:"Practical skills",iot:"Connected devices & automation",business:"Business thinking",leadership:"Planning & leadership",growth:"Growth orientation",finance:"Finance & numbers",numbers:"Numerical skills",professional:"Professional study",law:"Law & public policy",communication:"Communication",analysis:"Research & analysis",health:"Healthcare & science",people:"People-focused work",life:"Life sciences",research:"Research interest",agriculture:"Agriculture & food",environment:"Environment & nature",education:"Teaching & guidance",design:"Design & architecture",creative:"Creative work",visual:"Visual thinking",media:"Media & writing",government:"Public service",stable:"Preference for stability",hospitality:"Hospitality & travel",operations:"Operations & services",logistics:"Logistics & supply chain",planning:"Planning & organisation",skilled:"Skilled technical work",hands:"Hands-on learning",social:"Community impact"};
 let ranked=C.map(c=>{
-let score=c[1].includes(stream)?18:0,reasons=[];
-c[2].forEach(k=>{let m=M[k]||[];if(m.some(w=>t.includes(w))){score+=13;reasons.push(m[3]||m[0])}});
-return {...c,score:Math.min(96,Math.max(50,score+27)),reasons:[...new Set(reasons)].slice(0,3)};
+let score=30,reasons=[];
+if(c[1].includes(stream))score+=8;
+c[2].forEach(k=>{
+const words=M[k]||[];
+if(words.some(w=>selected.some(a=>a.includes(w)))){score+=15;reasons.push(LABELS[k]||k);}
+});
+return {...c,score:Math.min(88,score),reasons:[...new Set(reasons)].slice(0,3)};
 }).sort((a,b)=>b.score-a.score);
 let top=ranked.slice(0,3),avg=Math.round(top.reduce((a,c)=>a+c.score,0)/3);
-let confidence=avg>=78?"Strong profile fit":avg>=67?"Good profile fit":"Early profile fit";
+let confidence=avg>=72?"Strong profile signals":avg>=57?"Good profile signals":"Early profile signals";
 app().innerHTML=`<div class="results">
 <div class="topline"><span class="meta">YOUR CAREER DIRECTION</span><span class="counter">Assessment complete</span></div>
-<h2>You don't need 20 answers. You need a clear next step.</h2>
-<p class="muted">Based on your responses, these are the three areas worth exploring first.</p>
-<div class="summary"><span class="level">${confidence}</span><h3 style="margin:11px 0 5px">${top[0][0]}</h3><p class="muted" style="margin:0">Your strongest direction right now. The score is a <b>profile-fit indicator</b>, not a prediction of success.</p></div>
+<h2>You have more than one path worth exploring.</h2>
+<p class="muted">We compared your answers across 18 broad career clusters. These are starting points for research, not a prediction or admission guarantee.</p>
+<div class="summary"><span class="level">${confidence}</span><h3 style="margin:11px 0 5px">${top[0][0]}</h3><p class="muted" style="margin:0">Your strongest current signal. The indicator reflects answer-pattern overlap, not your chance of success or employment.</p></div>
 ${top.map((c,n)=>`<div class="result ${n===0?'best':''}">
-<div class="rhead"><span class="rank">${n===0?"01 · BEST DIRECTION":n===1?"02 · ALTERNATIVE":"03 · BACKUP DIRECTION"}</span><span style="font-weight:800;color:#315eae">${c.score}% fit</span></div>
+<div class="rhead"><span class="rank">${n===0?"01 · TOP MATCH":n===1?"02 · ALTERNATIVE":"03 · ANOTHER PATH"}</span><span style="font-weight:800;color:#405747">${c.score} signal</span></div>
 <h3 style="margin:10px 0 5px">${c[0]}</h3><p class="why">${c[3]}</p>
-<div class="tags">${c.reasons.map(r=>`<span class="tag">✓ ${r}</span>`).join("")}</div></div>`).join("")}
+<div class="tags">${c.reasons.map(r=>`<span class="tag">✓ ${r}</span>`).join("")}</div>
+<p class="why"><b>Try next:</b> ${c[4]}</p></div>`).join("")}
+<div class="section"><h3>Other career clusters included</h3><div class="tags">${ranked.slice(3).map(c=>`<span class="tag">${c[0]}</span>`).join("")}</div></div>
 <div class="section"><h3>Your next 7 days</h3><div class="grid">
 <div class="box"><b>01 · Explore</b><p>Read about the field and look at real beginner tasks.</p></div>
 <div class="box"><b>02 · Try</b><p>Spend 30–45 minutes doing one small task in the field.</p></div>
