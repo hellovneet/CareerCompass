@@ -87,7 +87,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
 
 <a class="skip-link" href="#app">Skip to assessment</a>
 <header>
-<div class="brand">Career<span>Compass</span> 🧭</div>
+<div class="brand">Career<span>Compass</span></div>
 <nav class="site-nav" aria-label="Main navigation"><a href="#page-hub" data-cc-page="hub">Student hub</a><a href="#page-assessment" data-cc-page="assessment">Career assessment</a><a href="#page-biology" data-cc-page="biology">Biology explorer</a><a href="#page-roadmap" data-cc-page="roadmap">My roadmap</a><span class="navtrust"><span>Transparent matching</span><span>🔒 <b>Privacy-first</b></span></span></nav>
 </header>
 
@@ -1538,6 +1538,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
 }
 </style>
 
+
+<style>
+/* Keep the wordmark clean and text-only */
+header .brand:before{content:none!important;display:none!important}
+header .brand{display:block!important;gap:0!important}
+</style>
 
 </body>
 </html>
