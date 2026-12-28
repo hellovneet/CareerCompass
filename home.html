@@ -2125,5 +2125,88 @@ footer b{color:#f3eddf!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 
+<style>
+/* Career Compass — Classic Newspaper vintage theme */
+:root{
+ --news-ink:#24231f;--news-paper:#eee9dc;--news-sheet:#f8f5eb;
+ --news-muted:#6c685e;--news-rule:#918a7b;--news-red:#873e32;
+ --news-green:#405044;--news-gold:#9a8150;
+}
+html{color-scheme:light;scroll-padding-top:105px}
+body{
+ color:var(--news-ink)!important;
+ background:
+  repeating-linear-gradient(0deg,rgba(55,48,37,.022) 0,rgba(55,48,37,.022) 1px,transparent 1px,transparent 4px),
+  radial-gradient(ellipse at 12% 8%,rgba(155,137,103,.11),transparent 36%),
+  #e7e1d3!important;background-attachment:fixed!important;
+}
+header{background:#f7f3e8!important;border-bottom:3px double #827a6b!important;box-shadow:0 2px 8px rgba(36,35,31,.08)!important}
+.brand{font-family:Georgia,"Times New Roman",serif!important;color:#24231f!important;font-weight:700!important;letter-spacing:-.7px!important}
+.brand span{color:#873e32!important}
+.site-nav>a{font-family:Georgia,"Times New Roman",serif!important;color:#39372f!important}
+.site-nav>a:hover,.site-nav>a:focus-visible{color:#873e32!important;border-color:#873e32!important}
+.navtrust,.navtrust span{color:#6c685e!important}.navtrust b{color:#405044!important}
+.hero{
+ background:
+  linear-gradient(rgba(248,245,235,.94),rgba(238,233,220,.97)),
+  repeating-linear-gradient(90deg,transparent 0,transparent 24px,rgba(50,45,36,.05) 25px);
+ border-top:1px solid #8f8879!important;border-bottom:5px double #514b40!important;
+}
+.hero:before,.hero:after{display:none!important}
+.hero h1{font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;color:#24231f!important;letter-spacing:-1.4px!important;text-shadow:none!important}
+.hero h1 span{color:#873e32!important;background:none!important;-webkit-text-fill-color:initial!important}
+.hero p{color:#504d44!important}
+.eyebrow{font-family:Georgia,"Times New Roman",serif!important;text-transform:uppercase!important;letter-spacing:1.4px!important;color:#514c42!important;background:#e7e0d0!important;border:1px solid #b8ae9b!important;box-shadow:none!important;border-radius:0!important}
+.hero .eyebrow{color:#873e32!important;background:transparent!important;border:1px solid #a89e8a!important}
+.shield{background:#e2e4d9!important;color:#405044!important}
+.trustpill{background:#f7f3e8!important;border:1px solid #c8c0af!important;color:#514d44!important;box-shadow:none!important;border-radius:2px!important}
+.trustpill b{color:#405044!important}
+.card{color:var(--news-ink)!important;background:var(--news-sheet)!important;border:1px solid #bdb5a5!important;border-radius:2px!important;box-shadow:0 3px 10px rgba(39,36,30,.07)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#student-hub h2,#student-hub h3,.results h2,.section h3,h1,h2,h3,h4,h5,h6,.question{font-family:Georgia,"Times New Roman",serif!important;color:#292821!important}
+#student-hub .muted,.muted{color:#6c685e!important}
+#cc-auth-panel{background:#eee9dc!important;border:1px solid #bdb5a5!important;border-radius:2px!important;box-shadow:none!important}
+#cc-auth-title{color:#292821!important}
+.feature,.result,.box,.notice,.cc-college{background:#f8f5eb!important;border:1px solid #c7bfaf!important;border-radius:2px!important;box-shadow:0 2px 6px rgba(39,36,30,.045)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#cc-private-hub .feature:nth-child(n){border-top:1px solid #c7bfaf!important}
+#cc-private-hub .feature:nth-child(4n+1){border-top:3px solid #873e32!important}
+#cc-private-hub .feature:nth-child(4n+2){border-top:3px solid #405044!important}
+#cc-private-hub .feature:nth-child(4n+3){border-top:3px solid #9a8150!important}
+#cc-private-hub .feature:nth-child(4n){border-top:3px solid #77766b!important}
+#cc-private-hub .feature p,#cc-private-hub .feature li{color:#625f55!important}
+label,#cc-feedback-form label,.cc-label{color:#48463e!important}
+input,select,textarea,#cc-auth-form input,#cc-password-recovery input,#student-hub input,#student-hub select,#student-hub textarea,.cc-field{background:#fffdf6!important;color:#292821!important;border:1px solid #bdb5a5!important;border-radius:2px!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#918b7e!important}
+input:focus,select:focus,textarea:focus{border-color:#873e32!important;outline:2px solid rgba(135,62,50,.12)!important}
+select option{background:#fffdf6!important;color:#292821!important}
+.btn,.btn.primary,.primary,#cc-login,#hub-student{background:#3e4e40!important;color:#fffdf5!important;border:1px solid #2e3d31!important;border-radius:2px!important;box-shadow:none!important}
+.btn:hover,.btn.primary:hover,.primary:hover,#cc-login:hover,#hub-student:hover{background:#2d3d31!important;transform:translateY(-1px)!important}
+.btn.secondary,#cc-signup,#hub-parent{background:#eee9dc!important;color:#3f493d!important;border:1px solid #aaa18f!important;box-shadow:none!important;border-radius:2px!important}
+#cc-signup,#hub-parent{color:#405044!important;border-color:#aaa18f!important}
+#cc-reset{background:transparent!important;color:#873e32!important;border:0!important;box-shadow:none!important}
+.opt{background:#fffdf6!important;color:#292821!important;border:1px solid #c7bfaf!important;border-radius:2px!important;box-shadow:none!important}
+.opt:hover{background:#eee9dc!important;border-color:#938875!important}
+.opt.sel{background:#e9e5d8!important;border:2px solid #405044!important;box-shadow:none!important}
+.letter{background:#e9e3d5!important;color:#405044!important;border-radius:2px!important}
+.opt.sel .letter{background:#405044!important;color:#fff!important}
+.progress{background:#d5cebf!important;border-radius:0!important}.bar{background:#873e32!important;border-radius:0!important}
+.results .summary{background:#eee9dc!important;border:1px solid #bdb5a5!important;border-radius:2px!important}
+.result.best{background:#edf0e8!important;border:2px solid #65735f!important}
+.result h3,.box b,.cc-college h4{color:#292821!important}
+.result p,.box p,.box li,.why,.cc-meta{color:#68645a!important}
+.rank,.cc-kicker{color:#873e32!important}
+.tag,.cc-chip{background:#eae5d8!important;color:#4b5547!important;border-radius:2px!important;border:1px solid #d0c7b5!important}
+.level{background:#e2e7dc!important;color:#405044!important}
+.note{background:#eee8d8!important;border-color:#c4b99f!important;color:#5e5746!important}
+.notice{color:#68645a!important}.notice b{color:#292821!important}
+.cc-college-finder{background:#eee9dc!important;border:1px solid #bdb5a5!important;box-shadow:none!important}
+.cc-empty{background:#f8f5eb!important;border-color:#bdb5a5!important;color:#3f493d!important}
+.cc-empty p{color:#6c685e!important}
+a:not(.btn){color:#873e32!important}
+footer{background:#292b27!important;border-top:4px double #a18a5e!important;color:#ddd8c9!important}
+footer b{color:#fffaf0!important}
+@media(max-width:760px){header{background:#f7f3e8!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+
 </body>
 </html>
