@@ -353,12 +353,13 @@ window.BioCompass={start:()=>{answers=[];step=0;render();}};
 <h3 style="margin-top:24px">Student feedback</h3><div id="cc-admin-feedback" style="overflow:auto"></div>
 <button id="cc-admin-refresh" class="btn secondary" type="button" style="margin-top:14px">Refresh statistics</button>
 </div></div></section>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var f=document.createElement('script');f.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';f.onerror=function(){var s=document.getElementById('cc-auth-status');if(s)s.textContent='Login service could not load. Please refresh the page or try another network.';};document.head.appendChild(f);})();"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
 const SUPABASE_URL="https://jlngblstjoxndhsaygtf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_UF0eK4mtxeS3103iMumWtg_FqgiznjB";
+if(!window.supabase?.createClient){const box=$("cc-auth-status");if(box)box.textContent="Login service is unavailable because its library did not load. Refresh the page or try another network.";return;}
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let ccVisitorId="";
 try{ccVisitorId=localStorage.getItem("cc_visitor_id")||"";if(!ccVisitorId){ccVisitorId=crypto.randomUUID();localStorage.setItem("cc_visitor_id",ccVisitorId);}}catch(e){ccVisitorId=crypto.randomUUID();}
