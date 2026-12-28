@@ -3087,30 +3087,42 @@ function makeRenderer(canvas,alpha=true){
 }
 function ropeLoop(canvas){
   const renderer=makeRenderer(canvas);if(!renderer)return;
-  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100);
-  camera.position.set(0,0,7.1);
+  const scene=new THREE.Scene();
+  const camera=new THREE.OrthographicCamera(-3.45,3.45,1.3,-1.3,.1,30);
+  camera.position.set(0,0,12);
   const group=new THREE.Group();scene.add(group);
-  const palette=[0x795033,0xc49a69,0xe4cda7];
-  const R=2.15,tube=.075,turns=46,steps=900;
+  const palette=[0x765033,0xc59a68,0xe5cda6];
+  const a=2.72,b=.78,twists=42,steps=1500;
+  // Three interwoven strands follow one horizontal oval, framing the wordmark at its centre.
   for(let strand=0;strand<3;strand++){
     const pts=[];
     for(let i=0;i<=steps;i++){
       const t=i/steps*Math.PI*2;
-      const phase=t*turns+strand*Math.PI*2/3;
-      const radial=R+tube*Math.cos(phase);
-      pts.push(new THREE.Vector3(radial*Math.cos(t),radial*.37*Math.sin(t)+tube*Math.sin(phase),tube*Math.sin(phase)*.72));
+      const phase=t*twists+strand*Math.PI*2/3;
+      const offset=.105*Math.cos(phase);
+      const lift=.105*Math.sin(phase);
+      const x=(a+offset)*Math.cos(t);
+      const y=(b+offset*.52)*Math.sin(t)+lift;
+      pts.push(new THREE.Vector3(x,y,.06*Math.sin(phase+strand)));
     }
     const curve=new THREE.CatmullRomCurve3(pts,false,"centripetal");
-    const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,steps,.035,5,false),new THREE.MeshStandardMaterial({color:palette[strand],roughness:.78,metalness:.04}));
+    const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,steps,.052,7,false),new THREE.MeshStandardMaterial({color:palette[strand],roughness:.8,metalness:.035}));
     group.add(mesh);
+    // Fine fibre highlights make each twisted strand read as braided rope.
+    const highlight=new THREE.Mesh(new THREE.TubeGeometry(curve,steps,.012,5,false),new THREE.MeshStandardMaterial({color:strand===1?0xf0d9b2:0x4e3524,roughness:.9,metalness:0}));
+    highlight.position.z=.055;group.add(highlight);
   }
-  scene.add(new THREE.HemisphereLight(0xfff4df,0x5b3d27,2.1));
-  const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(-2,3,5);scene.add(key);
-  const fill=new THREE.DirectionalLight(0xc68a55,1.1);fill.position.set(3,-2,3);scene.add(fill);
-  group.rotation.z=-.09;
-  const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+  scene.add(new THREE.HemisphereLight(0xfff4df,0x5b3d27,2.0));
+  const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(-2,3,5);scene.add(key);
+  const fill=new THREE.DirectionalLight(0xc68a55,1.0);fill.position.set(3,-2,3);scene.add(fill);
+  const resize=()=>{
+    const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
+    const aspect=w/h,viewH=2.6,viewW=viewH*aspect;
+    camera.left=-viewW/2;camera.right=viewW/2;camera.top=viewH/2;camera.bottom=-viewH/2;
+    camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+  };
   resize();const ro=new ResizeObserver(resize);ro.observe(canvas);
-  scenes.push({renderer,scene,camera,group,spin:reducedMotion?0:.0022});
+  scenes.push({renderer,scene,camera,group,spin:reducedMotion?0:.0009});
 }
 function heroCompass(canvas){
   const renderer=makeRenderer(canvas);if(!renderer)return;
@@ -3151,5 +3163,23 @@ function animate(){
 }
 animate();
 </script>
+
+<style id="cc-rope-centered-wordmark-v2">
+header .brand.cc-rope-brand-v1{
+  width:190px!important;height:70px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:0!important;position:relative!important;
+}
+header .brand.cc-rope-brand-v1 .cc-rope-wordmark{
+  position:relative!important;z-index:4!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  white-space:nowrap!important;padding:3px 9px!important;
+  background:rgba(249,244,233,.94)!important;
+  box-shadow:0 0 0 4px rgba(249,244,233,.5)!important;
+  border-radius:5px!important;
+}
+.cc-brand-rope-canvas{z-index:2!important}
+@media(max-width:600px){header .brand.cc-rope-brand-v1{width:164px!important;height:62px!important}}
+</style>
 </body>
 </html>
