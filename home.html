@@ -144,18 +144,34 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
 </section>
 
 
-<section class="hero">
+<section class="hero cc-hero-refresh">
 <div class="hero-inner">
-<div class="eyebrow"><span class="shield">✓</span> Designed for students after Class 12</div>
-<h1>Not sure what to do after 12th?<br><span>Start with yourself.</span></h1>
-<p>Career Compass helps you narrow down your direction using your interests, strengths, work style and goals — without overwhelming you with a giant list of courses.</p>
-<div class="trustrow">
-<div class="trustpill">✓ <b>Transparent</b> scoring</div>
-<div class="trustpill">✓ Only <b>3 directions</b></div>
-<div class="trustpill">✓ No “guaranteed career” claims</div>
-<div class="trustpill">✓ Verify important facts officially</div>
-</div>
-<div class="hero-actions"><a class="btn primary" href="#app">Start career assessment <span aria-hidden="true">→</span></a><a class="btn secondary" href="#biology-explorer">Explore Biology pathways</a></div>
+  <div class="cc-hero-copy">
+    <div class="eyebrow"><span class="shield">✓</span> A clearer direction after Class 12</div>
+    <h1>Your future is not<br><span>one-size-fits-all.</span></h1>
+    <p>Find career paths that connect with your interests, strengths and goals. Explore your options, compare courses and take your next step with more confidence.</p>
+    <div class="trustrow">
+      <div class="trustpill">✓ <b>Personalised</b> direction</div>
+      <div class="trustpill">✓ Your <b>top 3</b> pathways</div>
+      <div class="trustpill">✓ Practical next steps</div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#app">Discover my career path <span aria-hidden="true">→</span></a>
+      <a class="btn secondary" href="#roadmap">See how it works</a>
+    </div>
+    <div class="cc-hero-footnote">Thoughtful guidance, not a fixed label. Your choices stay yours.</div>
+  </div>
+  <div class="cc-hero-visual" aria-label="A simple visual showing the Career Compass discovery journey">
+    <div class="cc-orbit cc-orbit-one"></div><div class="cc-orbit cc-orbit-two"></div>
+    <div class="cc-compass">
+      <span class="cc-compass-n">N</span><span class="cc-compass-e">E</span><span class="cc-compass-s">S</span><span class="cc-compass-w">W</span>
+      <div class="cc-compass-core"><span>CC</span><small>FIND YOUR<br>DIRECTION</small></div>
+      <i class="cc-needle"></i>
+    </div>
+    <div class="cc-float-card cc-float-top"><span class="cc-float-icon">✦</span><div><b>Know yourself</b><small>Interests · strengths · goals</small></div></div>
+    <div class="cc-float-card cc-float-bottom"><span class="cc-float-icon">↗</span><div><b>Explore possibilities</b><small>Courses · careers · next steps</small></div></div>
+    <div class="cc-visual-caption"><span></span> YOUR JOURNEY, YOUR DIRECTION</div>
+  </div>
 </div>
 </section>
 
@@ -2890,6 +2906,52 @@ footer b{color:#fffdf5!important}
 #cc-admin-panel #cc-admin-feedback{max-width:100%;overflow-x:auto!important;background:#fffaf1!important;border:1px solid #ddc8aa!important;border-radius:10px!important;padding:8px!important}
 #cc-admin-panel #cc-admin-refresh{color:#fff8ed!important;background:#354334!important;border:1px solid #354334!important}
 @media(max-width:600px){#cc-admin-panel{padding:12px!important}#cc-admin-panel .inner{padding:16px!important}}
+</style>
+
+<style id="cc-hero-premium-refresh">
+.cc-hero-refresh{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:570px;padding:clamp(58px,7vw,92px) clamp(20px,5vw,56px)!important;
+  background:radial-gradient(ellipse at 82% 48%,rgba(184,137,87,.18),transparent 36%),linear-gradient(120deg,#f4ead9 0%,#f8f3e9 52%,#e8dfcf 100%)!important;
+  border-bottom:1px solid #d8c5a8!important;
+}
+.cc-hero-refresh:before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-170px;top:-260px;border-radius:50%;border:1px solid rgba(126,91,57,.18);box-shadow:0 0 0 34px rgba(126,91,57,.035),0 0 0 70px rgba(126,91,57,.025);background:radial-gradient(circle,rgba(255,255,255,.72),transparent 68%)}
+.cc-hero-refresh .hero-inner{max-width:1160px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);align-items:center;gap:clamp(28px,5vw,72px)}
+.cc-hero-copy{max-width:680px}
+.cc-hero-refresh .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid #d4bea0;border-radius:999px;background:rgba(255,250,241,.78);color:#40513d;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.cc-hero-refresh h1{max-width:720px;margin:25px 0 18px!important;color:#29271f!important;font-size:clamp(42px,5.5vw,70px)!important;line-height:1.04!important;letter-spacing:-.055em!important;font-weight:850!important}
+.cc-hero-refresh h1 span{color:#9a6035!important}
+.cc-hero-refresh .cc-hero-copy>p{max-width:610px;color:#5d574d!important;font-size:clamp(16px,1.5vw,19px)!important;line-height:1.75!important}
+.cc-hero-refresh .trustrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+.cc-hero-refresh .trustpill{padding:9px 12px;border:1px solid #dfd0ba;border-radius:9px;background:rgba(255,251,244,.68);color:#514b40;font-size:12px}
+.cc-hero-refresh .trustpill b{color:#354a35}
+.cc-hero-refresh .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:29px}
+.cc-hero-refresh .hero-actions .btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 20px;border-radius:10px;font-weight:800;text-decoration:none}
+.cc-hero-refresh .hero-actions .btn.primary{background:#354735!important;color:#fff8ed!important;border:1px solid #354735!important;box-shadow:0 9px 22px rgba(53,71,53,.18)}
+.cc-hero-refresh .hero-actions .btn.secondary{background:rgba(255,250,241,.7)!important;color:#3b3a30!important;border:1px solid #bda887!important}
+.cc-hero-footnote{margin-top:18px;color:#766b5b;font-size:12px;letter-spacing:.015em}
+.cc-hero-visual{position:relative;min-height:390px;display:grid;place-items:center}
+.cc-compass{position:relative;width:min(310px,72vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fffaf0 0 42%,#e9ddc9 43% 44%,#f7f0e4 45% 62%,#d7c2a4 63% 64%,rgba(255,250,241,.52) 65%);border:1px solid #c8ad88;box-shadow:0 25px 65px rgba(79,59,37,.17),inset 0 0 0 10px rgba(255,255,255,.35)}
+.cc-compass:before,.cc-compass:after{content:"";position:absolute;background:#c9b18f}
+.cc-compass:before{width:1px;height:82%;left:50%;top:9%}.cc-compass:after{height:1px;width:82%;top:50%;left:9%}
+.cc-compass-core{z-index:2;width:116px;height:116px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#354735;color:#fff8ed;border:5px solid #e9d9bf;box-shadow:0 8px 22px rgba(30,40,29,.22)}
+.cc-compass-core span{font-family:Georgia,serif;font-size:36px;line-height:1;font-weight:bold;letter-spacing:-.08em}
+.cc-compass-core small{margin-top:7px;font-size:8px;line-height:1.35;letter-spacing:.16em;text-align:center}
+.cc-compass-n,.cc-compass-e,.cc-compass-s,.cc-compass-w{position:absolute;z-index:2;color:#7c6549;font-size:11px;font-weight:900}
+.cc-compass-n{top:10%;left:calc(50% - 4px)}.cc-compass-s{bottom:10%;left:calc(50% - 3px)}.cc-compass-e{right:10%;top:calc(50% - 6px)}.cc-compass-w{left:10%;top:calc(50% - 6px)}
+.cc-needle{position:absolute;z-index:3;width:5px;height:118px;top:50%;left:50%;transform:translate(-50%,-50%) rotate(42deg);transform-origin:center;background:linear-gradient(to bottom,#a85e35 0 50%,#d8c5a8 50% 100%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:.85}
+.cc-orbit{position:absolute;border:1px solid rgba(145,105,63,.24);border-radius:50%;pointer-events:none}
+.cc-orbit-one{width:370px;height:370px;transform:rotate(-22deg) scaleY(.48)}
+.cc-orbit-two{width:440px;height:440px;transform:rotate(38deg) scaleY(.48)}
+.cc-float-card{position:absolute;z-index:4;display:flex;align-items:center;gap:11px;padding:13px 16px;border:1px solid rgba(197,171,137,.8);border-radius:13px;background:rgba(255,251,243,.92);box-shadow:0 13px 32px rgba(67,49,29,.12);backdrop-filter:blur(12px)}
+.cc-float-card b{display:block;color:#34392e;font-size:13px}.cc-float-card small{display:block;margin-top:3px;color:#746957;font-size:10px}
+.cc-float-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#e9ddc9;color:#8b5935;font-size:17px}
+.cc-float-top{top:14%;right:-1%}.cc-float-bottom{bottom:13%;left:-2%}
+.cc-visual-caption{position:absolute;bottom:1%;right:3%;color:#8a7558;font-size:9px;font-weight:900;letter-spacing:.18em}
+.cc-visual-caption span{display:inline-block;width:22px;height:1px;margin:0 7px 3px 0;background:#a8754c}
+@media(max-width:820px){.cc-hero-refresh{padding:52px 20px 48px!important}.cc-hero-refresh .hero-inner{grid-template-columns:1fr;gap:22px}.cc-hero-copy{max-width:700px}.cc-hero-visual{min-height:350px}.cc-compass{width:260px}.cc-orbit-one{width:320px;height:320px}.cc-orbit-two{width:370px;height:370px}.cc-float-top{right:0;top:5%}.cc-float-bottom{left:0;bottom:7%}}
+@media(max-width:480px){.cc-hero-refresh h1{font-size:42px!important}.cc-hero-refresh .hero-actions{display:grid;grid-template-columns:1fr}.cc-hero-refresh .hero-actions .btn{width:100%}.cc-hero-visual{min-height:320px}.cc-compass{width:225px}.cc-float-card{padding:10px 11px}.cc-float-card small{font-size:9px}.cc-float-top{right:-4px}.cc-float-bottom{left:-4px}.cc-visual-caption{right:0;font-size:8px}}
+@media(prefers-reduced-motion:no-preference){.cc-compass{animation:cc-compass-arrive .8s ease-out both}.cc-float-card{animation:cc-float-in .7s ease-out both}.cc-float-bottom{animation-delay:.12s}@keyframes cc-compass-arrive{from{opacity:0;transform:scale(.94) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}@keyframes cc-float-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 </body>
 </html>
