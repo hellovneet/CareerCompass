@@ -729,6 +729,62 @@ header{background:rgba(255,255,255,.84);box-shadow:0 4px 18px rgba(31,58,101,.04
   .btn,.site-nav>a,.opt,.feature,.card { transition: none !important; }
 }
 
+</style>
+<style>
+/* Premium colourful student experience — balanced blue, teal, orange and violet */
+:root{
+ --blue:#315fda;--blue2:#5687f0;--teal:#0e9f91;--orange:#ee9b36;
+ --purple:#8660d5;--ink:#172642;--muted:#65748d;
+}
+body{background:radial-gradient(ellipse at 8% 8%,rgba(82,132,235,.13),transparent 31%),radial-gradient(ellipse at 92% 16%,rgba(20,173,157,.12),transparent 29%),radial-gradient(ellipse at 80% 88%,rgba(242,171,76,.09),transparent 28%),linear-gradient(135deg,#f2f6ff 0%,#fbfcff 52%,#f0f8f8 100%)}
+.brand span{color:#315fda}
+.brand:before{background:linear-gradient(145deg,#477cf0,#254fc0);box-shadow:0 7px 17px rgba(49,95,218,.2)}
+.site-nav>a[aria-current="page"]{color:#244fbd;background:linear-gradient(135deg,#fff,rgba(225,237,255,.9));box-shadow:0 5px 16px rgba(49,95,218,.1)}
+.btn.primary,.primary{background:linear-gradient(125deg,#3269e4,#4c82ec);box-shadow:0 8px 19px rgba(49,105,228,.22)}
+.btn.primary:hover,.primary:hover{background:linear-gradient(125deg,#285bd0,#3f75e3)}
+.btn.secondary{border-color:rgba(105,139,196,.2);background:rgba(255,255,255,.84)}
+#student-hub>.card{border-color:rgba(82,132,225,.22);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,246,255,.88));box-shadow:0 18px 48px rgba(48,83,148,.1),inset 0 1px 0 #fff}
+#student-hub>.card>.inner{position:relative}
+#student-hub .eyebrow{color:#2858c2;background:linear-gradient(110deg,#e8f0ff,#e5faf6);border-color:#d9e8ff}
+#student-hub h2{color:#1c3970}
+#cc-auth-panel{border:1px solid rgba(93,133,215,.24)!important;background:linear-gradient(125deg,rgba(235,243,255,.94),rgba(236,250,248,.92))!important;box-shadow:0 10px 28px rgba(54,94,158,.08),inset 0 1px 0 white}
+#cc-auth-title{color:#234eae}
+#cc-auth-form input,#cc-password-recovery input{border-color:rgba(93,133,215,.3)!important;background:rgba(255,255,255,.94)!important}
+#cc-auth-form input:focus,#cc-password-recovery input:focus{border-color:#4d7fe5!important;outline:3px solid rgba(77,127,229,.14)}
+#cc-login{background:linear-gradient(120deg,#315fda,#5687f0)}
+#cc-signup{color:#087f75;border:1px solid rgba(14,159,145,.28);background:linear-gradient(120deg,#e5faf6,#f5fffd)}
+#cc-reset{color:#526887}
+#hub-student{background:linear-gradient(120deg,#315fda,#5687f0)}
+#hub-parent{color:#087f75;border-color:rgba(14,159,145,.25);background:linear-gradient(120deg,#e4f8f4,#f5fffd)}
+#student-hub #cc-private-hub .feature:nth-child(4n+1){border-color:rgba(49,105,228,.2);background:linear-gradient(145deg,rgba(238,244,255,.92),rgba(255,255,255,.86))}
+#student-hub #cc-private-hub .feature:nth-child(4n+2){border-color:rgba(14,159,145,.2);background:linear-gradient(145deg,rgba(232,250,246,.92),rgba(255,255,255,.86))}
+#student-hub #cc-private-hub .feature:nth-child(4n+3){border-color:rgba(134,96,213,.19);background:linear-gradient(145deg,rgba(245,239,255,.92),rgba(255,255,255,.86))}
+#student-hub #cc-private-hub .feature:nth-child(4n){border-color:rgba(238,155,54,.22);background:linear-gradient(145deg,rgba(255,247,234,.94),rgba(255,255,255,.87))}
+#student-hub #cc-private-hub .feature h3{color:#29436f}
+#student-hub .progress{height:9px;background:#e8edf7}
+#student-hub .bar{background:linear-gradient(90deg,#3269e4 0%,#16a69a 58%,#f0a23f 100%);border-radius:99px}
+#app .progress .bar{background:linear-gradient(90deg,#3269e4,#18a69a)}
+.opt{border-color:rgba(110,137,180,.2);background:rgba(255,255,255,.92)}
+.opt:hover{border-color:rgba(49,105,228,.4);background:#f1f6ff}
+.opt.sel{border:1.5px solid #4779e5;background:linear-gradient(110deg,#eaf1ff,#f2f8ff);box-shadow:0 5px 15px rgba(49,105,228,.09)}
+.opt.sel .letter{background:linear-gradient(135deg,#4779e5,#6a99f2);color:#fff}
+.results .summary{background:linear-gradient(120deg,#edf3ff,#eafaf6);border-color:rgba(49,105,228,.17)}
+.result.best{border-color:rgba(49,105,228,.42);background:linear-gradient(145deg,#f6f9ff,#fff)}
+#biology-explorer .eyebrow{color:#087e70;background:linear-gradient(110deg,#e4f8f2,#f1fbf8);border-color:#cceee5}
+#biology-explorer .btn.primary{background:linear-gradient(120deg,#0b9788,#27b5a2);box-shadow:0 8px 18px rgba(14,159,145,.18)}
+#roadmap .eyebrow{color:#7750bd;background:linear-gradient(110deg,#f0eaff,#faf7ff);border-color:#e4d9fb}
+#student-hub #cc-feedback-form .btn.primary{background:linear-gradient(120deg,#e99532,#f2b34e);box-shadow:0 7px 17px rgba(238,155,54,.2)}
+#student-hub a,#biology-explorer a,#roadmap a{color:#315fca}
+#cc-auth-status{padding:0 2px}
+@media(max-width:650px){
+ #cc-auth-panel{padding:15px!important}
+ #student-hub #cc-private-hub{gap:11px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #cc-auth-panel,.feature,.card{transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
+ #cc-auth-panel:focus-within{box-shadow:0 14px 32px rgba(49,95,218,.12),inset 0 1px 0 #fff}
+}
+</style>
 
 </body>
 </html>
