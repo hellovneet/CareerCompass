@@ -225,7 +225,28 @@ window.BioCompass={start:()=>{answers=[];step=0;render();}};
 <section class="feature" style="padding:18px"><h3>💬 Career mentor guide</h3><p class="muted">A guided question helper—not a live AI chatbot. Use these prompts to prepare for a teacher, counsellor or professional conversation.</p><select id="hub-mentor-topic" style="width:100%;padding:10px;border-radius:9px"><option value="fit">Is this career right for me?</option><option value="course">Which course should I compare?</option><option value="money">Can I afford this pathway?</option><option value="backup">What is my backup plan?</option></select><button class="btn secondary" id="hub-mentor-ask" style="margin-top:9px">Show guidance</button><p id="hub-mentor-answer" class="muted" aria-live="polite"></p></section>
 </div>
 <p class="muted" style="margin-top:18px;font-size:12px">Your saved workspace is private to your signed-in account. Scholarship and exam information still requires official verification; this platform does not submit applications.</p></div>
-</div></div></section>
+</div></div>
+<div class="feature" style="padding:20px;margin-top:18px">
+<div class="eyebrow">💬 HELP US IMPROVE</div>
+<h3 style="margin:8px 0">Feedback & Suggestions</h3>
+<p class="muted">Share an idea, report a problem or tell us what is working well. You can send feedback without creating an account.</p>
+<form id="cc-feedback-form" style="display:grid;gap:10px;max-width:620px">
+<label for="cc-feedback-type">Feedback type</label>
+<select id="cc-feedback-type" required style="padding:11px;border:1px solid var(--line);border-radius:9px">
+<option value="Suggestion">Suggestion</option><option value="Bug report">Report a problem</option><option value="Feature request">Feature request</option><option value="Appreciation">Appreciation</option>
+</select>
+<label for="cc-feedback-rating">Your experience</label>
+<select id="cc-feedback-rating" required style="padding:11px;border:1px solid var(--line);border-radius:9px">
+<option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Needs improvement</option><option value="1">1 — Poor</option>
+</select>
+<label for="cc-feedback-message">Your feedback</label>
+<textarea id="cc-feedback-message" required maxlength="2000" rows="4" placeholder="Write your feedback here…" style="padding:12px;border:1px solid var(--line);border-radius:9px;resize:vertical"></textarea>
+<label for="cc-feedback-email">Email (optional, only if you want a reply)</label>
+<input id="cc-feedback-email" type="email" maxlength="254" placeholder="you@example.com" style="padding:11px;border:1px solid var(--line);border-radius:9px">
+<button id="cc-feedback-submit" class="btn primary" type="submit">Send feedback</button>
+<p id="cc-feedback-status" class="muted" role="status" aria-live="polite"></p>
+</form></div>
+</section>
 <section id="cc-admin-panel" hidden style="max-width:1000px;margin:0 auto 64px;padding:0 18px">
 <div class="card"><div class="inner">
 <div class="eyebrow">🔐 RESTRICTED AREA</div>
@@ -234,6 +255,7 @@ window.BioCompass={start:()=>{answers=[];step=0;render();}};
 <div id="cc-admin-status" class="muted" role="status" aria-live="polite">Loading admin data…</div>
 <div id="cc-admin-metrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0"></div>
 <h3>Recent page visits</h3><div id="cc-admin-visits" style="overflow:auto"></div>
+<h3 style="margin-top:24px">Student feedback</h3><div id="cc-admin-feedback" style="overflow:auto"></div>
 <button id="cc-admin-refresh" class="btn secondary" type="button" style="margin-top:14px">Refresh statistics</button>
 </div></div></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -290,6 +312,13 @@ currentUser=null;$("cc-private-hub").hidden=true;$("cc-auth-form").hidden=false;
 $("cc-login").onclick=async()=>{const email=$("cc-auth-email").value.trim(),password=$("cc-auth-password").value;if(!email||!password)return status("Enter both email and password.");$("cc-login").disabled=true;status("Checking your account…");try{const {data:res,error}=await client.auth.signInWithPassword({email,password});if(error)status("Login failed: "+error.message);else if(res.session)status("Login successful. Opening your workspace…");else status("No session returned. Check your email confirmation.");}catch(e){status("Login error: "+(e?.message||"Please try again."));}finally{$("cc-login").disabled=false;}};
 $("cc-signup").onclick=async()=>{const email=$("cc-auth-email").value.trim(),password=$("cc-auth-password").value;if(!email)return status("Enter your email address.");if(password.length<8)return status("Use a password with at least 8 characters.");$("cc-signup").disabled=true;status("Creating account…");try{const {data:res,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});status(error?"Signup failed: "+error.message:(res.session?"Account created. Opening workspace…":"Account created. Check inbox and spam to confirm, then sign in."));}catch(e){status("Signup error: "+(e?.message||"Please try again."));}finally{$("cc-signup").disabled=false;}};
 $("cc-google").onclick=async()=>{const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)status(error.message);};
+async function ccLoadAdminFeedback(){
+const box=$("cc-admin-feedback");box.textContent="Loading feedback…";
+const {data:items,error}=await client.rpc("cc_admin_feedback");
+if(error){box.textContent="Feedback unavailable: "+error.message;return;}
+if(!Array.isArray(items)||!items.length){box.textContent="No feedback received yet.";return;}
+box.innerHTML='<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:8px">Type</th><th style="text-align:left;padding:8px">Rating</th><th style="text-align:left;padding:8px">Message</th><th style="text-align:left;padding:8px">Email</th><th style="text-align:left;padding:8px">Received</th></tr></thead><tbody>'+items.map(x=>'<tr><td style="padding:8px;border-top:1px solid var(--line)">'+esc(x.feedback_type||"")+'</td><td style="padding:8px;border-top:1px solid var(--line)">'+esc(String(x.rating||""))+'/5</td><td style="padding:8px;border-top:1px solid var(--line);white-space:pre-wrap">'+esc(x.message||"")+'</td><td style="padding:8px;border-top:1px solid var(--line)">'+esc(x.email||"—")+'</td><td style="padding:8px;border-top:1px solid var(--line)">'+esc(x.created_at||"")+'</td></tr>').join("")+'</tbody></table>';
+}
 async function ccLoadAdminDashboard(){
 const panel=$("cc-admin-panel");panel.hidden=true;
 const {data:stats,error}=await client.rpc("cc_admin_dashboard_stats");
@@ -300,8 +329,21 @@ const metrics=[["Registered accounts",stats.registered_students??0],["Recorded v
 $("cc-admin-metrics").innerHTML=metrics.map(([label,value])=>'<div class="feature" style="padding:16px"><div class="muted">'+label+'</div><div style="font-size:28px;font-weight:800;margin-top:6px">'+Number(value).toLocaleString()+'</div></div>').join("");
 const visits=Array.isArray(stats.recent_visits)?stats.recent_visits:[];
 $("cc-admin-visits").innerHTML=visits.length?'<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:8px">Page</th><th style="text-align:left;padding:8px">Visited at (UTC)</th></tr></thead><tbody>'+visits.map(v=>'<tr><td style="padding:8px;border-top:1px solid var(--line)">'+esc(v.page_path||"—")+'</td><td style="padding:8px;border-top:1px solid var(--line)">'+esc(v.created_at||"")+'</td></tr>').join("")+'</tbody></table>':'<p class="muted">No visits recorded yet. Refresh after visiting the site.</p>';
+await ccLoadAdminFeedback();
 }
 $("cc-admin-refresh").onclick=ccLoadAdminDashboard;
+$("cc-feedback-form").addEventListener("submit",async e=>{
+e.preventDefault();
+const button=$("cc-feedback-submit"),message=$("cc-feedback-message").value.trim(),email=$("cc-feedback-email").value.trim();
+if(message.length<8){$("cc-feedback-status").textContent="Please write at least 8 characters.";return;}
+button.disabled=true;$("cc-feedback-status").textContent="Sending feedback…";
+try{
+const {error}=await client.from("cc_feedback").insert({feedback_type:$("cc-feedback-type").value,rating:Number($("cc-feedback-rating").value),message,email:email||null});
+if(error)throw error;
+$("cc-feedback-form").reset();$("cc-feedback-status").textContent="Thank you! Your feedback has been submitted.";
+}catch(err){$("cc-feedback-status").textContent="Could not submit feedback: "+(err?.message||"Please try again.");}
+finally{button.disabled=false;}
+});
 $("cc-reset").onclick=async()=>{const email=$("cc-auth-email").value.trim();if(!email)return status("Enter your email address first.");$("cc-reset").disabled=true;status("Sending password reset email…");try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+"#page-hub"});status(error?"Could not send reset email: "+error.message:"If the account exists, a password reset link has been sent. Open it on this device and check your inbox and spam folder.");}catch(e){status("Reset request failed: "+(e?.message||"Please try again."));}finally{$("cc-reset").disabled=false;}};
 function showPasswordRecovery(){ $("cc-auth-form").hidden=true; $("cc-password-recovery").hidden=false; $("cc-password-recovery").style.display="grid"; $("cc-private-hub").hidden=true; $("cc-account-bar").hidden=true; $("cc-auth-title").textContent="Reset your password"; $("cc-auth-help").textContent="Enter and confirm your new password below."; status("Reset link verified. Set your new password."); }
 $("cc-save-password").onclick=async()=>{const password=$("cc-new-password").value,confirm=$("cc-confirm-password").value;if(password.length<8)return status("Your new password must be at least 8 characters.");if(password!==confirm)return status("The passwords do not match.");$("cc-save-password").disabled=true;status("Updating password…");try{const {error}=await client.auth.updateUser({password});if(error)status("Password update failed: "+error.message);else{$("cc-password-recovery").hidden=true;$("cc-password-recovery").style.display="none";$("cc-new-password").value="";$("cc-confirm-password").value="";status("Password updated successfully. You can now sign in with your new password.");await client.auth.signOut();}}catch(e){status("Password update failed: "+(e?.message||"Please try again."));}finally{$("cc-save-password").disabled=false;}};
