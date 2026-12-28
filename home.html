@@ -2352,5 +2352,44 @@ footer b{color:#fffdf5!important}
 ::selection{background:#d8c89f!important;color:#24231f!important}
 </style>
 
+<style>
+/* Clear frosted-glass cards: restore transparency while retaining text contrast */
+.card,.feature,.result,.box,.notice,.cc-college,#cc-auth-panel,.cc-college-finder,.cc-empty{
+ background:rgba(255,253,246,.56)!important;
+ border:1px solid rgba(255,255,255,.78)!important;
+ box-shadow:0 12px 30px rgba(39,39,32,.10),inset 0 1px 0 rgba(255,255,255,.78)!important;
+ backdrop-filter:blur(22px) saturate(155%)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(155%)!important;
+ color:#24231f!important;
+}
+.card h1,.card h2,.card h3,.card h4,.feature h1,.feature h2,.feature h3,.feature h4,
+.result h1,.result h2,.result h3,.result h4,.box h1,.box h2,.box h3,.box h4,
+.notice h1,.notice h2,.notice h3,.notice h4,.cc-college h1,.cc-college h2,.cc-college h3,.cc-college h4,
+#cc-auth-panel h1,#cc-auth-panel h2,#cc-auth-panel h3,#cc-auth-panel h4{
+ color:#24231f!important;opacity:1!important;
+}
+.card p,.card li,.feature p,.feature li,.result p,.result li,.box p,.box li,
+.notice p,.notice li,.cc-college p,.cc-college li,#cc-auth-panel p,#cc-auth-panel label,
+.cc-meta,.why{color:#49473f!important;opacity:1!important}
+.card:hover,.feature:hover,.result:hover,.box:hover,.cc-college:hover{
+ box-shadow:0 16px 38px rgba(39,39,32,.14),inset 0 1px 0 rgba(255,255,255,.86)!important;
+ border-color:rgba(255,255,255,.94)!important;
+}
+.opt{
+ background:rgba(255,253,246,.60)!important;
+ border:1px solid rgba(255,255,255,.82)!important;
+ backdrop-filter:blur(18px) saturate(150%)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(150%)!important;
+ color:#24231f!important;
+}
+.opt *{color:#34352e!important;opacity:1!important}
+.opt.sel{background:rgba(229,233,223,.78)!important;border:2px solid rgba(64,80,68,.72)!important}
+@media(prefers-reduced-transparency:reduce){
+ .card,.feature,.result,.box,.notice,.cc-college,#cc-auth-panel,.cc-college-finder,.cc-empty,.opt{
+  background:#f8f5eb!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ }
+}
+</style>
+
 </body>
 </html>
