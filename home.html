@@ -226,6 +226,16 @@ window.BioCompass={start:()=>{answers=[];step=0;render();}};
 </div>
 <p class="muted" style="margin-top:18px;font-size:12px">Your saved workspace is private to your signed-in account. Scholarship and exam information still requires official verification; this platform does not submit applications.</p></div>
 </div></div></section>
+<section id="cc-admin-panel" hidden style="max-width:1000px;margin:0 auto 64px;padding:0 18px">
+<div class="card"><div class="inner">
+<div class="eyebrow">🔐 RESTRICTED AREA</div>
+<h2 style="font-family:Manrope;margin:12px 0 6px">Career Compass Admin</h2>
+<p class="muted">Private overview. Visitor identifiers are pseudonymous browser IDs; they do not reveal a visitor's real identity.</p>
+<div id="cc-admin-status" class="muted" role="status" aria-live="polite">Loading admin data…</div>
+<div id="cc-admin-metrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0"></div>
+<h3>Recent page visits</h3><div id="cc-admin-visits" style="overflow:auto"></div>
+<button id="cc-admin-refresh" class="btn secondary" type="button" style="margin-top:14px">Refresh statistics</button>
+</div></div></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -233,6 +243,10 @@ const $=id=>document.getElementById(id);
 const SUPABASE_URL="https://jlngblstjoxndhsaygtf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_UF0eK4mtxeS3103iMumWtg_FqgiznjB";
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let ccVisitorId="";
+try{ccVisitorId=localStorage.getItem("cc_visitor_id")||"";if(!ccVisitorId){ccVisitorId=crypto.randomUUID();localStorage.setItem("cc_visitor_id",ccVisitorId);}}catch(e){ccVisitorId=crypto.randomUUID();}
+async function ccTrackVisit(){try{await client.from("cc_visit_events").insert({visitor_id:ccVisitorId,page_path:(location.pathname+location.hash).slice(0,300)});}catch(e){console.warn("Career Compass visit tracking unavailable",e);}}
+ccTrackVisit();
 const defaults={tasks:[false,false,false,false,false,false],skills:{},colleges:[],exams:[],scholarships:[],mode:"student"};
 let data={...defaults}, currentUser=null, saveTimer=null;
 const status=msg=>{$("cc-auth-status").textContent=msg||"";};
@@ -267,6 +281,7 @@ const {data:row,error}=await client.from("user_workspaces").select("payload").eq
 if(error){status("Could not load your private workspace. Run supabase/schema.sql in the Supabase SQL Editor. "+error.message);$("cc-private-hub").hidden=true;return;}
 data=Object.assign({},defaults,row?.payload||{});
 renderTasks();renderSkills();renderColleges();renderExams();renderScholarships();mode(data.mode);
+await ccLoadAdminDashboard();
 status("Signed in. Your workspace is isolated to this account.");
 }
 async function leaveWorkspace(){
@@ -275,6 +290,18 @@ currentUser=null;$("cc-private-hub").hidden=true;$("cc-auth-form").hidden=false;
 $("cc-login").onclick=async()=>{const email=$("cc-auth-email").value.trim(),password=$("cc-auth-password").value;if(!email||!password)return status("Enter both email and password.");$("cc-login").disabled=true;status("Checking your account…");try{const {data:res,error}=await client.auth.signInWithPassword({email,password});if(error)status("Login failed: "+error.message);else if(res.session)status("Login successful. Opening your workspace…");else status("No session returned. Check your email confirmation.");}catch(e){status("Login error: "+(e?.message||"Please try again."));}finally{$("cc-login").disabled=false;}};
 $("cc-signup").onclick=async()=>{const email=$("cc-auth-email").value.trim(),password=$("cc-auth-password").value;if(!email)return status("Enter your email address.");if(password.length<8)return status("Use a password with at least 8 characters.");$("cc-signup").disabled=true;status("Creating account…");try{const {data:res,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});status(error?"Signup failed: "+error.message:(res.session?"Account created. Opening workspace…":"Account created. Check inbox and spam to confirm, then sign in."));}catch(e){status("Signup error: "+(e?.message||"Please try again."));}finally{$("cc-signup").disabled=false;}};
 $("cc-google").onclick=async()=>{const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)status(error.message);};
+async function ccLoadAdminDashboard(){
+const panel=$("cc-admin-panel");panel.hidden=true;
+const {data:stats,error}=await client.rpc("cc_admin_dashboard_stats");
+if(error){$("cc-admin-status").textContent="Admin dashboard unavailable: "+error.message;return;}
+panel.hidden=false;
+$("cc-admin-status").textContent="Admin access verified. Statistics are based on recorded page loads.";
+const metrics=[["Registered accounts",stats.registered_students??0],["Recorded visits",stats.total_visits??0],["Unique browser IDs",stats.unique_visitors??0]];
+$("cc-admin-metrics").innerHTML=metrics.map(([label,value])=>'<div class="feature" style="padding:16px"><div class="muted">'+label+'</div><div style="font-size:28px;font-weight:800;margin-top:6px">'+Number(value).toLocaleString()+'</div></div>').join("");
+const visits=Array.isArray(stats.recent_visits)?stats.recent_visits:[];
+$("cc-admin-visits").innerHTML=visits.length?'<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:8px">Page</th><th style="text-align:left;padding:8px">Visited at (UTC)</th></tr></thead><tbody>'+visits.map(v=>'<tr><td style="padding:8px;border-top:1px solid var(--line)">'+esc(v.page_path||"—")+'</td><td style="padding:8px;border-top:1px solid var(--line)">'+esc(v.created_at||"")+'</td></tr>').join("")+'</tbody></table>':'<p class="muted">No visits recorded yet. Refresh after visiting the site.</p>';
+}
+$("cc-admin-refresh").onclick=ccLoadAdminDashboard;
 $("cc-reset").onclick=async()=>{const email=$("cc-auth-email").value.trim();if(!email)return status("Enter your email address first.");$("cc-reset").disabled=true;status("Sending password reset email…");try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+"#page-hub"});status(error?"Could not send reset email: "+error.message:"If the account exists, a password reset link has been sent. Open it on this device and check your inbox and spam folder.");}catch(e){status("Reset request failed: "+(e?.message||"Please try again."));}finally{$("cc-reset").disabled=false;}};
 function showPasswordRecovery(){ $("cc-auth-form").hidden=true; $("cc-password-recovery").hidden=false; $("cc-password-recovery").style.display="grid"; $("cc-private-hub").hidden=true; $("cc-account-bar").hidden=true; $("cc-auth-title").textContent="Reset your password"; $("cc-auth-help").textContent="Enter and confirm your new password below."; status("Reset link verified. Set your new password."); }
 $("cc-save-password").onclick=async()=>{const password=$("cc-new-password").value,confirm=$("cc-confirm-password").value;if(password.length<8)return status("Your new password must be at least 8 characters.");if(password!==confirm)return status("The passwords do not match.");$("cc-save-password").disabled=true;status("Updating password…");try{const {error}=await client.auth.updateUser({password});if(error)status("Password update failed: "+error.message);else{$("cc-password-recovery").hidden=true;$("cc-password-recovery").style.display="none";$("cc-new-password").value="";$("cc-confirm-password").value="";status("Password updated successfully. You can now sign in with your new password.");await client.auth.signOut();}}catch(e){status("Password update failed: "+(e?.message||"Please try again."));}finally{$("cc-save-password").disabled=false;}};
