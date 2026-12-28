@@ -138,13 +138,41 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
  #student-hub #cc-private-hub .cc-suite-grid{grid-template-columns:1fr!important}
 }
 </style>
+
+<style id="cc-global-layout-fix">
+/* Responsive feature layout repair */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,article,.card,.inner,.feature,.cc-suite-grid,.cc-mentor-studio{min-width:0}
+#student-hub,#page-assessment,#page-biology,#page-roadmap,#cc-admin-panel{width:100%;max-width:1000px;margin-left:auto;margin-right:auto}
+#student-hub .inner,#cc-admin-panel .inner{overflow-wrap:anywhere}
+#student-hub input,#student-hub textarea,#student-hub select,#cc-admin-panel input{max-width:100%;min-width:0}
+#student-hub .cc-suite-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch}
+#student-hub .cc-suite-grid>*{min-width:0;max-width:100%}
+#student-hub .cc-suite-grid .feature{height:100%}
+#student-hub .cc-resume-builder{grid-column:1/-1!important}
+#student-hub .actions{align-items:center}
+#student-hub button{max-width:100%;white-space:normal}
+#student-hub table{display:block;max-width:100%;overflow-x:auto}
+@media(max-width:760px){
+ header{position:sticky;gap:8px;flex-wrap:wrap}
+ .site-nav{width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+ .site-nav>a{white-space:nowrap;font-size:12px}
+ #student-hub .inner{padding:18px}
+ #student-hub .cc-suite-grid{grid-template-columns:minmax(0,1fr)!important}
+ #student-hub .cc-resume-builder{grid-column:1!important}
+ #student-hub .cc-resume-heading{flex-wrap:wrap}
+ #student-hub .cc-mentor-profile{grid-template-columns:1fr!important}
+ #student-hub .actions>*{flex:1 1 auto}
+}
+@media(max-width:420px){.hero h1{font-size:36px}#student-hub h2{font-size:25px}}
+</style>
 </head>
 <body>
 
 <a class="skip-link" href="#app">Skip to assessment</a>
 <header>
 <div class="brand cc-rope-brand-v1" aria-label="Career Compass"><canvas class="cc-brand-rope-canvas" aria-hidden="true"></canvas><span class="cc-rope-wordmark">Career<span>Compass</span></span></div>
-<nav class="site-nav" aria-label="Main navigation"><a href="#page-hub" data-cc-page="hub">Student hub</a><a href="#page-assessment" data-cc-page="assessment">Career assessment</a><a href="#page-biology" data-cc-page="biology">Biology explorer</a><a href="#page-roadmap" data-cc-page="roadmap">My roadmap</a><span class="navtrust"><span>Transparent matching</span><span>🔒 <b>Privacy-first</b></span></span></nav>
+<nav class="site-nav" aria-label="Main navigation"><a href="#page-hub" data-cc-page="hub">Student hub</a><a href="#page-assessment" data-cc-page="assessment">Career assessment</a><a href="#page-biology" data-cc-page="biology">Biology explorer</a><a href="#page-roadmap" data-cc-page="roadmap">My roadmap</a><a href="/resume.html">Resume builder</a><span class="navtrust"><span>Transparent matching</span><span>🔒 <b>Privacy-first</b></span></span></nav>
 </header>
 
 <section id="student-hub" style="max-width:1000px;margin:0 auto 64px;padding:0 18px;scroll-margin-top:24px">
@@ -386,7 +414,43 @@ function renderExams(){$("hub-exam-list").innerHTML=data.exams.map((x,i)=>'<div 
 $("hub-exam-list").addEventListener("click",e=>{if(e.target.dataset.exam!==undefined){data.exams.splice(+e.target.dataset.exam,1);save();renderExams();}});
 $("hub-save-scholarship").onclick=()=>{const v=$("hub-scholarship").value.trim();if(!v)return;data.scholarships.push(v);save();renderScholarships();$("hub-scholarship").value="";};
 function renderScholarships(){$("hub-scholarship-list").textContent=data.scholarships.length?"Saved: "+data.scholarships.join(" · "):"No reminders saved yet.";}
-const resumeIds=["hub-name","hub-headline","hub-email","hub-phone","hub-location","hub-link","hub-summary","hub-education","hub-resume-skills","hub-projects","hub-experience","hub-certifications"];const rv=id=>$(id).value.trim();function resumeLines(v,p){return v?v.split(String.fromCharCode(10)).map(x=>x.trim()).filter(Boolean).map(x=>"<p>"+esc(x)+"</p>").join(""):"<p class='cc-resume-placeholder'>"+p+"</p>";}function updateResumePreview(){const name=rv("hub-name"),headline=rv("hub-headline"),email=rv("hub-email"),phone=rv("hub-phone"),loc=rv("hub-location"),link=rv("hub-link"),summary=rv("hub-summary"),education=rv("hub-education"),skills=rv("hub-resume-skills"),projects=rv("hub-projects"),experience=rv("hub-experience"),certs=rv("hub-certifications");$("hub-preview-name").textContent=name||"Your Name";$("hub-preview-headline").textContent=headline||"Student · Your professional headline";$("hub-preview-contact").textContent=[email,phone,loc].filter(Boolean).join(" · ")||"Email · Phone · City";$("hub-preview-link").textContent=link;$("hub-preview-link").hidden=!link;$("hub-preview-summary").textContent=summary||"Add a short professional summary to introduce yourself.";$("hub-preview-education").innerHTML=resumeLines(education,"Your education details will appear here.");$("hub-preview-skills").innerHTML=skills?skills.split(/[,\\n]+/).map(x=>x.trim()).filter(Boolean).map(x=>"<span>"+esc(x)+"</span>").join(""):"<span class='cc-resume-placeholder'>Your skills will appear here.</span>";$("hub-preview-projects").innerHTML=resumeLines(projects,"Your projects will appear here.");$("hub-preview-experience").innerHTML=resumeLines(experience,"Your experience will appear here.");$("hub-preview-certifications").innerHTML=resumeLines(certs,"Your certifications will appear here.");[["summary",summary],["education",education],["skills",skills],["projects",projects],["experience",experience],["certifications",certs]].forEach(([k,v])=>{$("hub-preview-"+k+"-section").hidden=!v;});}resumeIds.forEach(id=>$(id).addEventListener("input",updateResumePreview));updateResumePreview();$("hub-print").onclick=()=>{updateResumePreview();const w=window.open("","_blank");if(!w){alert("Allow pop-ups to open the resume print view.");return;}w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Student Resume</title><style>body{font-family:Arial,sans-serif;color:#29342c;margin:24px}.cc-resume-paper{max-width:760px;margin:auto}.cc-resume-paper header{display:block;position:static;height:auto;padding:0 0 14px;border-bottom:2px solid #526b52;background:#fff}.cc-resume-paper h2{font-size:27px;color:#2f4432;margin:0 0 5px}.cc-resume-paper header p{font-size:11px;color:#9b6038;font-weight:bold}.cc-resume-paper section{margin-top:14px;break-inside:avoid}.cc-resume-paper section h3{font-size:10px;letter-spacing:1.5px;color:#9b6038;border-bottom:1px solid #ddd;padding-bottom:5px}.cc-resume-paper section p{font-size:11px;line-height:1.55;white-space:pre-wrap}.cc-resume-skill-list span{display:inline-block;font-size:10px;padding:5px 8px;margin:3px;background:#eef1eb}.cc-resume-placeholder{color:#999}.cc-resume-paper footer{font-size:8px;text-align:right;margin-top:20px}@page{size:A4;margin:15mm}</style></head><body>"+$("hub-resume-preview").outerHTML+"</body></html>");w.document.close();w.focus();setTimeout(()=>w.print(),300);};$("hub-resume-clear").onclick=()=>{if(!confirm("Clear all resume fields?"))return;resumeIds.forEach(id=>{$(id).value="";});updateResumePreview();};
+const resumeIds=["hub-name","hub-headline","hub-email","hub-phone","hub-location","hub-link","hub-summary","hub-education","hub-resume-skills","hub-projects","hub-experience","hub-certifications"];const rv=id=>$(id).value.trim();function resumeLines(v,p){return v?v.split(String.fromCharCode(10)).map(x=>x.trim()).filter(Boolean).map(x=>"<p>"+esc(x)+"</p>").join(""):"<p class='cc-resume-placeholder'>"+p+"</p>";}function updateResumePreview(){const name=rv("hub-name"),headline=rv("hub-headline"),email=rv("hub-email"),phone=rv("hub-phone"),loc=rv("hub-location"),link=rv("hub-link"),summary=rv("hub-summary"),education=rv("hub-education"),skills=rv("hub-resume-skills"),projects=rv("hub-projects"),experience=rv("hub-experience"),certs=rv("hub-certifications");$("hub-preview-name").textContent=name||"Your Name";$("hub-preview-headline").textContent=headline||"Student · Your professional headline";$("hub-preview-contact").textContent=[email,phone,loc].filter(Boolean).join(" · ")||"Email · Phone · City";$("hub-preview-link").textContent=link;$("hub-preview-link").hidden=!link;$("hub-preview-summary").textContent=summary||"Add a short professional summary to introduce yourself.";$("hub-preview-education").innerHTML=resumeLines(education,"Your education details will appear here.");$("hub-preview-skills").innerHTML=skills?skills.split(/[,\\n]+/).map(x=>x.trim()).filter(Boolean).map(x=>"<span>"+esc(x)+"</span>").join(""):"<span class='cc-resume-placeholder'>Your skills will appear here.</span>";$("hub-preview-projects").innerHTML=resumeLines(projects,"Your projects will appear here.");$("hub-preview-experience").innerHTML=resumeLines(experience,"Your experience will appear here.");$("hub-preview-certifications").innerHTML=resumeLines(certs,"Your certifications will appear here.");[["summary",summary],["education",education],["skills",skills],["projects",projects],["experience",experience],["certifications",certs]].forEach(([k,v])=>{$("hub-preview-"+k+"-section").hidden=!v;});}resumeIds.forEach(id=>$(id).addEventListener("input",updateResumePreview));updateResumePreview();$("hub-print").onclick=()=>{updateResumePreview();const w=window.open("","_blank");if(!w){alert("Allow pop-ups to open the resume print view.");return;}w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Student Resume</title><style>body{font-family:Arial,sans-serif;color:#29342c;margin:24px}.cc-resume-paper{max-width:760px;margin:auto}.cc-resume-paper header{display:block;position:static;height:auto;padding:0 0 14px;border-bottom:2px solid #526b52;background:#fff}.cc-resume-paper h2{font-size:27px;color:#2f4432;margin:0 0 5px}.cc-resume-paper header p{font-size:11px;color:#9b6038;font-weight:bold}.cc-resume-paper section{margin-top:14px;break-inside:avoid}.cc-resume-paper section h3{font-size:10px;letter-spacing:1.5px;color:#9b6038;border-bottom:1px solid #ddd;padding-bottom:5px}.cc-resume-paper section p{font-size:11px;line-height:1.55;white-space:pre-wrap}.cc-resume-skill-list span{display:inline-block;font-size:10px;padding:5px 8px;margin:3px;background:#eef1eb}.cc-resume-placeholder{color:#999}.cc-resume-paper footer{font-size:8px;text-align:right;margin-top:20px}@page{size:A4;margin:15mm}</style></head><body>"+$("hub-resume-preview").outerHTML+"
+<!-- Floating CareerCompass AI mentor: available across the public assessment and hub page -->
+<style>
+#cc-float-launch{position:fixed;right:22px;bottom:22px;z-index:9998;border:0;border-radius:999px;padding:13px 17px;background:#102b25;color:#fff;box-shadow:0 12px 34px #102b2540;font:700 13px "DM Sans",sans-serif;cursor:pointer}
+#cc-float-panel{position:fixed;right:22px;bottom:82px;z-index:9999;width:min(370px,calc(100vw - 28px));height:min(540px,calc(100vh - 120px));display:none;flex-direction:column;background:#fff;border:1px solid #d8dfd8;border-radius:19px;box-shadow:0 20px 65px #102b2530;overflow:hidden;font-family:"DM Sans",sans-serif}
+#cc-float-panel.open{display:flex}
+#cc-float-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#102b25;color:#fff}
+#cc-float-head strong{font-size:14px}#cc-float-close{background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer}
+#cc-float-intro{padding:10px 14px;color:#667085;font-size:11px;border-bottom:1px solid #edf0ed}
+#cc-float-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}
+.cc-float-msg{padding:10px 12px;border-radius:13px;max-width:90%;white-space:pre-wrap;font-size:12px;line-height:1.5}
+.cc-float-msg.bot{background:#f2f5f1;color:#26352d;align-self:flex-start}.cc-float-msg.user{background:#e5eee7;color:#173b2b;align-self:flex-end}
+#cc-float-form{display:flex;gap:7px;padding:10px;border-top:1px solid #edf0ed}
+#cc-float-input{flex:1;min-width:0;border:1px solid #d6ddd7;border-radius:10px;padding:10px;font:inherit;font-size:12px}
+#cc-float-form button{border:0;border-radius:10px;padding:0 13px;background:#b87545;color:#fff;font-weight:700}
+#cc-float-status{font-size:10px;color:#667085;padding:0 12px 8px}
+@media(max-width:480px){#cc-float-launch{right:12px;bottom:12px;padding:12px 14px}#cc-float-panel{right:8px;bottom:68px;width:calc(100vw - 16px);height:min(72vh,560px)}}
+</style>
+<button id="cc-float-launch" type="button" aria-expanded="false" aria-controls="cc-float-panel">✦ Ask Career Mentor</button>
+<section id="cc-float-panel" aria-label="CareerCompass AI Mentor" aria-hidden="true">
+ <div id="cc-float-head"><strong>✦ CareerCompass Mentor</strong><button id="cc-float-close" type="button" aria-label="Close mentor">×</button></div>
+ <div id="cc-float-intro">Ask about careers, courses, skills, exams, projects or your assessment result.</div>
+ <div id="cc-float-log" aria-live="polite"><div class="cc-float-msg bot">Hi! I can help you understand your options. What would you like to explore?</div></div>
+ <div id="cc-float-status" role="status"></div>
+ <form id="cc-float-form"><input id="cc-float-input" maxlength="4000" placeholder="Type your question…" autocomplete="off" required><button type="submit">Send</button></form>
+</section>
+<script>
+(function(){
+ const launch=document.getElementById("cc-float-launch"),panel=document.getElementById("cc-float-panel"),close=document.getElementById("cc-float-close"),log=document.getElementById("cc-float-log"),form=document.getElementById("cc-float-form"),input=document.getElementById("cc-float-input"),status=document.getElementById("cc-float-status");
+ if(!launch||!panel)return;const messages=[];
+ function toggle(open){panel.classList.toggle("open",open);panel.setAttribute("aria-hidden",String(!open));launch.setAttribute("aria-expanded",String(open));if(open)input.focus();}
+ function bubble(role,content){const el=document.createElement("div");el.className="cc-float-msg "+(role==="user"?"user":"bot");el.textContent=content;log.appendChild(el);log.scrollTop=log.scrollHeight;return el;}
+ launch.addEventListener("click",()=>toggle(!panel.classList.contains("open")));close.addEventListener("click",()=>toggle(false));
+ form.addEventListener("submit",async e=>{e.preventDefault();const q=input.value.trim();if(!q)return;messages.push({role:"user",content:q});bubble("user",q);input.value="";form.querySelector("button").disabled=true;status.textContent="Mentor is thinking…";const pending=bubble("assistant","Thinking…");try{const res=await fetch("/api/career-mentor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:messages.slice(-16)})});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"Mentor is temporarily unavailable.");if(!data.reply)throw new Error("No reply received. Please try again.");pending.textContent=data.reply;messages.push({role:"assistant",content:data.reply});status.textContent="";}catch(err){pending.remove();messages.pop();status.textContent=err.message||"Please try again.";}finally{form.querySelector("button").disabled=false;input.focus();}});
+})();
+</script>
+</body></html>");w.document.close();w.focus();setTimeout(()=>w.print(),300);};$("hub-resume-clear").onclick=()=>{if(!confirm("Clear all resume fields?"))return;resumeIds.forEach(id=>{$(id).value="";});updateResumePreview();};
 
 /* Student Life Toolkit */
 const suiteDefaults={study:[],goals:[],budget:[],opportunities:[],events:[],locker:[],showcase:[]};
