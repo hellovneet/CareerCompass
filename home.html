@@ -371,7 +371,7 @@ $("cc-private-hub").hidden=false;
 const {data:row,error}=await client.from("user_workspaces").select("payload").eq("user_id",user.id).maybeSingle();
 if(error){status("Could not load your private workspace. Run supabase/schema.sql in the Supabase SQL Editor. "+error.message);$("cc-private-hub").hidden=true;return;}
 data=Object.assign({},defaults,row?.payload||{});
-renderTasks();renderSkills();renderColleges();renderExams();renderScholarships();mode(data.mode);
+renderTasks();renderSkills();renderColleges();renderExams();renderScholarships();Object.keys(suiteDefaults).forEach(k=>{if(!Array.isArray(data[k]))data[k]=suiteDefaults[k];});renderSuite();mode(data.mode);
 await ccLoadAdminDashboard();
 status("Signed in. Your workspace is isolated to this account.");
 }
