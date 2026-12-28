@@ -87,7 +87,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
 
 <a class="skip-link" href="#app">Skip to assessment</a>
 <header>
-<div class="brand cc-rope-brand-v1" aria-label="Career Compass"><span class="cc-rope-wordmark">Career<span>Compass</span></span></div>
+<div class="brand cc-rope-brand-v1" aria-label="Career Compass"><canvas class="cc-brand-rope-canvas" aria-hidden="true"></canvas><span class="cc-rope-wordmark">Career<span>Compass</span></span></div>
 <nav class="site-nav" aria-label="Main navigation"><a href="#page-hub" data-cc-page="hub">Student hub</a><a href="#page-assessment" data-cc-page="assessment">Career assessment</a><a href="#page-biology" data-cc-page="biology">Biology explorer</a><a href="#page-roadmap" data-cc-page="roadmap">My roadmap</a><span class="navtrust"><span>Transparent matching</span><span>🔒 <b>Privacy-first</b></span></span></nav>
 </header>
 
@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 20px;text-a
   </div>
   <div class="cc-hero-visual" aria-label="A simple visual showing the Career Compass discovery journey">
     <div class="cc-orbit cc-orbit-one"></div><div class="cc-orbit cc-orbit-two"></div>
-    <div class="cc-compass">
+    <canvas class="cc-three-compass-canvas" aria-hidden="true"></canvas><div class="cc-compass cc-compass-fallback">
       <span class="cc-compass-n">N</span><span class="cc-compass-e">E</span><span class="cc-compass-s">S</span><span class="cc-compass-w">W</span>
       <div class="cc-compass-core"><span>CC</span><small>FIND YOUR<br>DIRECTION</small></div>
       <i class="cc-needle"></i>
@@ -3058,5 +3058,98 @@ header .brand.cc-rope-brand-v1 .cc-rope-wordmark>span{color:#a65f43!important;fo
 }
 @media(prefers-reduced-motion:reduce){header .brand.cc-rope-brand-v1:before{transform:none}}
 </style>
+
+<style id="cc-threejs-scenes-v1">
+header .brand.cc-rope-brand-v1{width:174px!important;height:66px!important;padding:0!important;margin-left:0!important}
+header .brand.cc-rope-brand-v1:before,header .brand.cc-rope-brand-v1:after{display:none!important}
+header .brand.cc-rope-brand-v1 .cc-rope-wordmark{z-index:3!important;padding:2px 5px!important;background:rgba(249,244,233,.9)!important;box-shadow:0 0 0 3px rgba(249,244,233,.58)!important}
+.cc-brand-rope-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1;pointer-events:none}
+.cc-hero-visual{position:relative!important}
+.cc-three-compass-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:3;display:block;pointer-events:none}
+.cc-compass-fallback{opacity:0;pointer-events:none}
+@media(max-width:600px){header .brand.cc-rope-brand-v1{width:151px!important;height:58px!important}}
+@media(prefers-reduced-motion:reduce){.cc-brand-rope-canvas,.cc-three-compass-canvas{animation:none!important}}
+</style>
+
+<script type="module" id="cc-threejs-scenes-v1">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scenes=[];
+function makeRenderer(canvas,alpha=true){
+  if(!canvas)return null;
+  try{
+    const renderer=new THREE.WebGLRenderer({canvas,alpha,antialias:true,powerPreference:"low-power"});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+    renderer.setClearColor(0x000000,0);
+    return renderer;
+  }catch(err){console.warn("CareerCompass 3D visual fallback active",err);return null;}
+}
+function ropeLoop(canvas){
+  const renderer=makeRenderer(canvas);if(!renderer)return;
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100);
+  camera.position.set(0,0,7.1);
+  const group=new THREE.Group();scene.add(group);
+  const palette=[0x795033,0xc49a69,0xe4cda7];
+  const R=2.15,tube=.075,turns=46,steps=900;
+  for(let strand=0;strand<3;strand++){
+    const pts=[];
+    for(let i=0;i<=steps;i++){
+      const t=i/steps*Math.PI*2;
+      const phase=t*turns+strand*Math.PI*2/3;
+      const radial=R+tube*Math.cos(phase);
+      pts.push(new THREE.Vector3(radial*Math.cos(t),radial*.37*Math.sin(t)+tube*Math.sin(phase),tube*Math.sin(phase)*.72));
+    }
+    const curve=new THREE.CatmullRomCurve3(pts,false,"centripetal");
+    const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,steps,.035,5,false),new THREE.MeshStandardMaterial({color:palette[strand],roughness:.78,metalness:.04}));
+    group.add(mesh);
+  }
+  scene.add(new THREE.HemisphereLight(0xfff4df,0x5b3d27,2.1));
+  const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(-2,3,5);scene.add(key);
+  const fill=new THREE.DirectionalLight(0xc68a55,1.1);fill.position.set(3,-2,3);scene.add(fill);
+  group.rotation.z=-.09;
+  const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+  resize();const ro=new ResizeObserver(resize);ro.observe(canvas);
+  scenes.push({renderer,scene,camera,group,spin:reducedMotion?0:.0022});
+}
+function heroCompass(canvas){
+  const renderer=makeRenderer(canvas);if(!renderer)return;
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,100);
+  camera.position.set(0,0,8.5);
+  const root=new THREE.Group();scene.add(root);
+  const gold=new THREE.MeshStandardMaterial({color:0xb58b5d,metalness:.72,roughness:.32});
+  const pale=new THREE.MeshStandardMaterial({color:0xe9d7b8,metalness:.38,roughness:.48});
+  const green=new THREE.MeshStandardMaterial({color:0x354735,metalness:.28,roughness:.38});
+  const copper=new THREE.MeshStandardMaterial({color:0xa85d39,metalness:.68,roughness:.3});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.05,.075,12,120),gold);root.add(ring);
+  const inner=new THREE.Mesh(new THREE.TorusGeometry(1.78,.018,8,120),pale);root.add(inner);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.16,48),green);hub.rotation.x=Math.PI/2;root.add(hub);
+  const needleShape=new THREE.Shape();needleShape.moveTo(0,1.48);needleShape.lineTo(.17,0);needleShape.lineTo(0,-.18);needleShape.lineTo(-.17,0);needleShape.closePath();
+  const needle=new THREE.Mesh(new THREE.ShapeGeometry(needleShape),copper);needle.position.z=.16;root.add(needle);
+  const southShape=new THREE.Shape();southShape.moveTo(0,-1.48);southShape.lineTo(.17,0);southShape.lineTo(0,.18);southShape.lineTo(-.17,0);southShape.closePath();
+  const south=new THREE.Mesh(new THREE.ShapeGeometry(southShape),pale);south.position.z=.15;root.add(south);
+  for(let i=0;i<48;i++){
+    const a=i/48*Math.PI*2,major=i%4===0?.15:.07;
+    const tick=new THREE.Mesh(new THREE.BoxGeometry(.025,major,.025),i%4===0?gold:pale);
+    tick.position.set(Math.sin(a)*1.88,Math.cos(a)*1.88,.03);tick.rotation.z=-a;root.add(tick);
+  }
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(2.27,.012,6,120),pale);halo.rotation.x=.25;root.add(halo);
+  scene.add(new THREE.HemisphereLight(0xfff2d9,0x4c3928,2.2));
+  const key=new THREE.DirectionalLight(0xffffff,2.8);key.position.set(-3,4,6);scene.add(key);
+  const warm=new THREE.PointLight(0xc88951,20,12);warm.position.set(3,-2,3);scene.add(warm);
+  root.rotation.set(.12,-.16,.08);
+  const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+  resize();const ro=new ResizeObserver(resize);ro.observe(canvas);
+  scenes.push({renderer,scene,camera,group:root,spin:reducedMotion?0:.0018});
+}
+ropeLoop(document.querySelector(".cc-brand-rope-canvas"));
+heroCompass(document.querySelector(".cc-three-compass-canvas"));
+function animate(){
+  for(const item of scenes){item.group.rotation.z+=item.spin;item.renderer.render(item.scene,item.camera);}
+  if(!reducedMotion)requestAnimationFrame(animate);
+  else for(const item of scenes)item.renderer.render(item.scene,item.camera);
+}
+animate();
+</script>
 </body>
 </html>
